@@ -12,6 +12,35 @@
 <p>Headroom absorbs both. Going from 70% to 35% busy (see Add capacity) drops p50 from 160 ms to 120 ms and p99 from 600 ms to 190 ms.</p>
 <div class="my-note-key"><strong>Key idea:</strong> teams keep servers well below 100% on purpose. The spare capacity keeps queues, and tail latency, small.</div>` }
       ],
+      4: [
+        { t: '☕ What tail latency and p50 / p99 mean', h: `
+<p><strong>Tail latency</strong> is the delay of the slowest small share of requests, the "tail" of the response-time graph. Here that is p99 = 600 ms: 99% of requests finish in 600 ms or less, and the slowest 1% take longer.</p>
+<h4>Coffee shop example</h4>
+<ul>
+  <li>99 customers get their coffee in 1 minute.</li>
+  <li>1 customer is stuck behind a broken espresso machine and waits 20 minutes.</li>
+  <li>The average wait is (99 × 1 + 20) ÷ 100 = <strong>1.19 minutes</strong>. The dashboard looks great, and it hides the one miserable wait.</li>
+</ul>
+<p>So engineers sort all request times from fastest to slowest and read percentiles:</p>
+<ul>
+  <li><strong>p50 (median):</strong> half of requests finish faster than this. Here, 160 ms.</li>
+  <li><strong>p99 (tail):</strong> only 1 request in 100 is slower than this. Here, 600 ms.</li>
+</ul>
+<div class="my-note-key"><strong>Key idea:</strong> the average (180 ms here) blends the slow few away. p99 shows what the unluckiest users feel.</div>` },
+        { t: '🎲 Why 1% slow turns into 1 in 4 page loads', h: `
+<p>One page rarely makes one request. A product page may fire about 30 requests (price, stock, cart, reviews, recommendations). The page is only done when the <strong>slowest</strong> of the 30 comes back.</p>
+<table>
+  <thead><tr><th>Question</th><th>Chance</th></tr></thead>
+  <tbody>
+    <tr><td>One request is fast (misses the slow 1%)</td><td>0.99</td></tr>
+    <tr><td>All 30 requests are fast: 0.99 × 0.99 × … (30 times)</td><td>0.99³⁰ ≈ 0.74</td></tr>
+    <tr><td>At least one of the 30 is slow: 1 − 0.74</td><td>≈ 0.26</td></tr>
+  </tbody>
+</table>
+<p>So the slow 600 ms is not felt 1% of the time. It is felt on roughly <strong>1 page load in 4</strong>.</p>
+<p><strong>Analogy:</strong> 30 friends go through airport security and the group waits until everyone is through. Each friend has a 99% chance of passing in 2 minutes and a 1% chance of a 15-minute bag check. The chance that all 30 get lucky is only about 74%. On about 1 trip in 4, someone is pulled aside and the whole group waits 15 minutes.</p>
+<div class="my-note-warn"><strong>Watch out:</strong> once one user action fans out into many backend requests, a "rare" p99 slowdown becomes a regular part of everyday use. Tail latency is what users actually feel.</div>` }
+      ],
       5: [
         { t: "🚦 Why adding capacity doesn't raise throughput", h: `
 <p>Demand is the same before and after: <strong>7,000 users = 350 req/s</strong>. The 4-core server was at 70%, so it was already finishing all 350 req/s. It cannot finish more requests than users send.</p>
