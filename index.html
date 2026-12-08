@@ -502,7 +502,7 @@
       background-image: radial-gradient(var(--dot-grid) 1.2px, transparent 1.2px);
       background-size: 18px 18px;
       overflow: hidden;
-      height: 390px;
+      height: clamp(430px, 60vh, 640px);
     }
     .stage-wrap canvas {
       display: block;
@@ -1647,19 +1647,22 @@
       getPalette() {
         const dark = document.documentElement.getAttribute('data-theme') === 'dark';
         return {
-          ink: dark ? '#EFECE6' : '#1F1E1A',
-          card: dark ? '#262521' : '#FFFFFF',
+          ink: dark ? '#EFECE6' : '#1D1B18',
+          link: dark ? '#CFCAC0' : '#2B2824',
+          trayEdge: dark ? '#2C2A25' : '#E3D8C6',
+          serverRight: dark ? '#33506D' : '#9DB9DC',
+          card: dark ? '#262521' : '#FBF6EE',
           shadow: dark ? 'rgba(0,0,0,0.45)' : 'rgba(31,30,26,0.12)',
           pipe: dark ? '#5A564C' : '#BDB6A6',
-          server: dark ? '#3B5978' : '#B8D4F2',
-          serverTop: dark ? '#4E7296' : '#D4E6FA',
+          server: dark ? '#3B5978' : '#AFCAEC',
+          serverTop: dark ? '#4E7296' : '#CFE0F5',
           db: dark ? '#345E47' : '#B4DEC5',
           dbTop: dark ? '#45785C' : '#CEEEDB',
           cache: dark ? '#755B30' : '#F7D9A8',
           cacheTop: dark ? '#8E703E' : '#FCE8C5',
           service: dark ? '#534678' : '#D6CCF5',
           serviceTop: dark ? '#695A94' : '#E8E2FC',
-          tray: dark ? '#36332C' : '#F5EFE2',
+          tray: dark ? '#36332C' : '#F3EBDD',
           lb: dark ? '#2E5E59' : '#B8E8E2',
           queue: dark ? '#784830' : '#FAD0B8',
           shield: dark ? '#733B52' : '#F7C6D9',
@@ -1675,11 +1678,13 @@
         const ctx = this.ctx;
         const pal = this.getPalette();
         ctx.clearRect(0, 0, this.w, this.h);
+        const k = this.k = Math.max(1, Math.min(2.1, Math.min(this.w / 540, this.h / 330)));
 
         const nodesById = {};
         for (const n of this.scene.nodes || []) nodesById[n.id] = n;
+        const clearance = 66 * k;
 
-        // 1. Draw Links
+        // 1. Links (dark lines with an arrowhead just outside the target node)
         for (const lnk of this.scene.links || []) {
           const a = nodesById[lnk.from];
           const b = nodesById[lnk.to];
@@ -1687,13 +1692,15 @@
           const pa = this.nodePos(a);
           const pb = this.nodePos(b);
           ctx.save();
-          ctx.strokeStyle = lnk.color || pal.pipe;
-          ctx.lineWidth = lnk.dashed ? 2 : 3;
-          if (lnk.dashed) ctx.setLineDash([6, 6]);
+          ctx.strokeStyle = lnk.color || pal.link;
+          ctx.fillStyle = lnk.color || pal.link;
+          ctx.lineWidth = (lnk.dashed ? 1.8 : 2.4) * Math.min(k, 1.3);
+          ctx.lineJoin = 'round';
+          if (lnk.dashed) ctx.setLineDash([7, 6]);
           ctx.beginPath();
           if (lnk.curve) {
             const mx = (pa.x + pb.x) / 2;
-            const my = Math.min(pa.y, pb.y) - (lnk.curve * 60);
+            const my = Math.min(pa.y, pb.y) - (lnk.curve * 60 * k);
             ctx.moveTo(pa.x, pa.y);
             ctx.quadraticCurveTo(mx, my, pb.x, pb.y);
           } else {
@@ -1701,24 +1708,37 @@
             ctx.lineTo(pb.x, pb.y);
           }
           ctx.stroke();
+          ctx.setLineDash([]);
+          const dx = pb.x - pa.x, dy = pb.y - pa.y, len = Math.hypot(dx, dy);
+          if (!lnk.dashed && !lnk.curve && len > clearance * 2.2) {
+            const ux = dx / len, uy = dy / len;
+            const tx = pb.x - ux * clearance, ty = pb.y - uy * clearance;
+            const sz = 10 * Math.min(k, 1.3);
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(tx - ux * sz + -uy * sz * 0.55, ty - uy * sz + ux * sz * 0.55);
+            ctx.lineTo(tx - ux * sz - -uy * sz * 0.55, ty - uy * sz - ux * sz * 0.55);
+            ctx.closePath();
+            ctx.fill();
+          }
           ctx.restore();
 
           if (lnk.label) {
             const mx = (pa.x + pb.x) / 2;
-            const my = lnk.curve ? (Math.min(pa.y, pb.y) - lnk.curve * 35) : ((pa.y + pb.y) / 2 - 12);
-            this.drawPill(mx, my, lnk.label, pal.card, pal.ink, 10);
+            const my = lnk.curve ? (Math.min(pa.y, pb.y) - lnk.curve * 35 * k) : ((pa.y + pb.y) / 2 - 14 * k);
+            this.drawPill(mx, my, lnk.label, pal.card, pal.ink, 10.5 * Math.min(k, 1.3));
           }
         }
 
-        // 2. Draw Packets
+        // 2. Packets
         const packetColors = {
-          request: '#3B82F6',
-          response: '#22C55E',
-          slow: '#F59E0B',
-          queue: '#FB923C',
-          hit: '#A855F7',
-          sync: '#14B8A6',
-          error: '#EF4444'
+          request: '#F2B35E',
+          response: '#9ACB86',
+          slow: '#E8A33D',
+          queue: '#F0924F',
+          hit: '#A98BE0',
+          sync: '#5FBFB0',
+          error: '#E5604F'
         };
         for (const p of this.packets) {
           const lnk = (this.scene.links || [])[p.linkIdx];
@@ -1732,7 +1752,7 @@
           let x, y;
           if (lnk.curve) {
             const mx = (pa.x + pb.x) / 2;
-            const my = Math.min(pa.y, pb.y) - (lnk.curve * 60);
+            const my = Math.min(pa.y, pb.y) - (lnk.curve * 60 * k);
             x = (1 - u) * (1 - u) * pa.x + 2 * (1 - u) * u * mx + u * u * pb.x;
             y = (1 - u) * (1 - u) * pa.y + 2 * (1 - u) * u * my + u * u * pb.y;
           } else {
@@ -1740,21 +1760,114 @@
             y = pa.y + (pb.y - pa.y) * u;
           }
           ctx.save();
-          ctx.fillStyle = packetColors[p.kind] || '#3B82F6';
+          ctx.fillStyle = packetColors[p.kind] || '#F2B35E';
           ctx.strokeStyle = pal.ink;
-          ctx.lineWidth = 1.6;
+          ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(x, y, 5.2, 0, Math.PI * 2);
+          ctx.arc(x, y, 7 * Math.min(k, 1.35), 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
           ctx.restore();
         }
 
-        // 3. Draw Nodes
+        // 3. Nodes (drawn at origin, then scaled to the canvas size)
         for (const n of this.scene.nodes || []) {
           const pos = this.nodePos(n);
-          this.drawNode(n, pos.x, pos.y, pal);
+          ctx.save();
+          ctx.translate(pos.x, pos.y);
+          ctx.scale(k, k);
+          this.drawNode(n, 0, 0, pal);
+          ctx.restore();
         }
+
+        // 4. Inset chart
+        if (this.scene.chart && this.w >= 620) this.drawLatencyChart(this.scene.chart.util, pal);
+      }
+
+      drawUtilPill(x, y, u, pal) {
+        const ctx = this.ctx;
+        const w = 100, h = 30;
+        ctx.save();
+        ctx.fillStyle = pal.card;
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(x - w / 2, y - h / 2, w, h, 15);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#6F6961';
+        ctx.beginPath();
+        ctx.arc(x - w / 2 + 17, y, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = pal.card;
+        ctx.beginPath();
+        ctx.arc(x - w / 2 + 17, y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        const bx = x - w / 2 + 32, bw = 34;
+        ctx.fillStyle = '#E6DDD0';
+        ctx.beginPath();
+        ctx.roundRect(bx, y - 4.5, bw, 9, 4.5);
+        ctx.fill();
+        ctx.fillStyle = u >= 85 ? '#D0583A' : (u >= 65 ? '#E3A94A' : '#7FC278');
+        ctx.beginPath();
+        ctx.roundRect(bx, y - 4.5, Math.max(8, bw * u / 100), 9, 4.5);
+        ctx.fill();
+        ctx.fillStyle = pal.ink;
+        ctx.font = '800 14px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(u + '%', x + w / 2 - 17, y + 0.5);
+        ctx.restore();
+      }
+
+      drawLatencyChart(util, pal) {
+        const ctx = this.ctx;
+        const cw = Math.min(310, this.w * 0.34), ch = cw * 0.64;
+        const x0 = this.w - cw - 18, y0 = this.h - ch - 16;
+        ctx.save();
+        ctx.fillStyle = pal.ink;
+        ctx.beginPath(); ctx.roundRect(x0 + 2, y0 + 3, cw, ch, 14); ctx.fill();
+        ctx.fillStyle = pal.card;
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.roundRect(x0, y0, cw, ch, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#6F6961';
+        ctx.font = '700 10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('LATENCY VS. HOW BUSY', x0 + 16, y0 + 18);
+        const px = x0 + 16, py = y0 + 34, pw = cw - 32, ph = ch - 62;
+        const f = (u) => Math.min(1, 0.04 + 0.03 * (u / Math.max(0.02, 1.0 - u)));
+        const X = (u) => px + pw * u;
+        const Y = (v) => py + ph * (1 - v);
+        // danger zone
+        ctx.fillStyle = 'rgba(214, 120, 100, 0.16)';
+        ctx.fillRect(X(0.85), py, pw * 0.15, ph);
+        // axes
+        ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + ph); ctx.lineTo(px + pw, py + ph); ctx.stroke();
+        // curve
+        ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const u = Math.min(0.985, i / 100 * 0.985);
+          const xx = X(u), yy = Y(f(u));
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.stroke();
+        // marker
+        const um = Math.min(0.985, util / 100);
+        ctx.setLineDash([3, 3]); ctx.strokeStyle = '#E3A94A'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(X(um), Y(f(um))); ctx.lineTo(X(um), py + ph); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = util >= 85 ? '#D0583A' : '#E3A94A';
+        ctx.strokeStyle = pal.ink; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(X(um), Y(f(um)), 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = pal.ink; ctx.font = '800 11px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        ctx.fillText(util + '%', X(um) - 6, Y(f(um)) - 16);
+        ctx.fillStyle = '#6F6961'; ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'left';
+        ctx.fillText('latency', px + 6, py + 8);
+        ctx.textAlign = 'right';
+        ctx.fillText('utilization →', px + pw, py + ph + 14);
+        ctx.restore();
       }
 
       drawIsoBox(x, y, w, h, d, topColor, leftColor, rightColor, ink, shadow) {
@@ -1853,23 +1966,32 @@
         const t = n.type || 'server';
 
         if (t === 'users') {
-          this.drawIsoBox(x, y + 10, 92, 46, 10, pal.tray, pal.tray, pal.tray, pal.ink, pal.shadow);
-          const colors = ['#60A5FA', '#F472B6', '#34D399', '#FBBF24', '#A78BFA'];
-          const offsets = [[-22, -4], [0, -10], [22, -4], [-11, 5], [12, 5]];
-          offsets.forEach(([ox, oy], i) => {
-            ctx.save();
+          const pw = 190, ph = 98, th = 10;
+          const diamond = (dy) => { ctx.beginPath(); ctx.moveTo(x, y - ph / 2 + dy); ctx.lineTo(x + pw / 2, y + dy); ctx.lineTo(x, y + ph / 2 + dy); ctx.lineTo(x - pw / 2, y + dy); ctx.closePath(); };
+          ctx.save();
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = pal.ink;
+          ctx.fillStyle = pal.shadow;
+          ctx.beginPath(); ctx.ellipse(x, y + ph / 2 + th + 6, pw * 0.5, 13, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.trayEdge;
+          diamond(th); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x - pw / 2, y); ctx.lineTo(x, y + ph / 2); ctx.lineTo(x, y + ph / 2 + th); ctx.lineTo(x - pw / 2, y + th); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x + pw / 2, y); ctx.lineTo(x, y + ph / 2); ctx.lineTo(x, y + ph / 2 + th); ctx.lineTo(x + pw / 2, y + th); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = pal.tray;
+          diamond(0); ctx.fill(); ctx.stroke();
+          const colors = ['#CBBAE6', '#A9C5E8', '#F4C9A0', '#CFE3B2', '#F3D58A', '#F2B5B0'];
+          const spots = [[-50, -2], [-30, -13], [-10, -21], [12, -16], [34, -7], [52, 1], [-35, 10], [-12, 4], [13, 10], [37, 14]];
+          spots.slice().sort((p, q) => p[1] - q[1]).forEach(([ox, oy], i) => {
+            const bob = Math.sin(this.time * 2.2 + i * 1.7) * 0.9;
+            const fx = x + ox, fy = y + oy + bob;
             ctx.fillStyle = colors[i % colors.length];
-            ctx.strokeStyle = pal.ink;
-            ctx.lineWidth = 1.4;
-            ctx.beginPath();
-            ctx.arc(x + ox, y + oy - 8, 6.5, 0, Math.PI * 2);
-            ctx.fill(); ctx.stroke();
-            ctx.beginPath();
-            ctx.roundRect(x + ox - 7, y + oy - 1, 14, 10, 4);
-            ctx.fill(); ctx.stroke();
-            ctx.restore();
+            ctx.beginPath(); ctx.roundRect(fx - 8, fy - 25, 16, 26, 7.5); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = pal.card;
+            ctx.beginPath(); ctx.arc(fx, fy - 32, 7.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           });
-          if (n.badge) this.drawPill(x, y - 34, n.badge, pal.card, pal.ink, 10.5);
+          ctx.restore();
+          if (n.badge) this.drawPill(x, y + ph / 2 + th + 32, n.badge, pal.card, pal.ink, 13);
         } else if (t === 'db' || t === 'storage') {
           const cTop = t === 'storage' ? pal.cacheTop : pal.dbTop;
           const cBody = t === 'storage' ? pal.cache : pal.db;
@@ -1915,8 +2037,49 @@
             this.drawPill(sx, y, st, i === 3 ? pal.db : pal.serverTop, pal.ink, 10);
           });
         } else {
-          // Default server / browser / mobile
-          this.drawIsoBox(x, y + 8, 64, 32, 30, pal.serverTop, pal.server, pal.server, pal.ink, pal.shadow);
+          // Default server / browser / mobile: rounded hexagonal cube with an icon and the name inside
+          const R = 56;
+          const pt = (deg) => [x + R * Math.cos(deg * Math.PI / 180), y + R * Math.sin(deg * Math.PI / 180)];
+          const P = [-90, -30, 30, 90, 150, 210].map(pt);
+          ctx.save();
+          ctx.lineJoin = 'round';
+          ctx.fillStyle = pal.shadow;
+          ctx.beginPath(); ctx.ellipse(x, y + R + 8, R * 0.95, 13, 0, 0, Math.PI * 2); ctx.fill();
+          const poly = (pts) => { ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); };
+          ctx.fillStyle = pal.serverTop; poly([P[0], P[1], [x, y], P[5]]); ctx.fill();
+          ctx.fillStyle = pal.server; poly([P[5], [x, y], P[3], P[4]]); ctx.fill();
+          ctx.fillStyle = pal.serverRight; poly([P[1], P[2], P[3], [x, y]]); ctx.fill();
+          ctx.strokeStyle = pal.ink; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(P[5][0], P[5][1]); ctx.lineTo(x, y); ctx.lineTo(P[1][0], P[1][1]); ctx.moveTo(x, y); ctx.lineTo(P[3][0], P[3][1]); ctx.stroke();
+          ctx.globalAlpha = 1; ctx.lineWidth = 3.2;
+          poly(P); ctx.stroke();
+          // server icon
+          ctx.lineWidth = 2; ctx.fillStyle = pal.card;
+          [[-24], [-11]].forEach(([dy]) => { ctx.beginPath(); ctx.roundRect(x - 15, y + dy - 6, 30, 11.5, 3.5); ctx.fill(); ctx.stroke(); });
+          ctx.fillStyle = pal.ink;
+          [[-24], [-11]].forEach(([dy]) => { ctx.beginPath(); ctx.arc(x + 8.5, y + dy, 1.5, 0, Math.PI * 2); ctx.fill(); });
+          // name inside the cube
+          const label = n.label || '';
+          if (label && label.length <= 18) {
+            n._inside = true;
+            const sp = label.indexOf(' ');
+            const lines = (sp > 0 && label.length > 9) ? [label.slice(0, sp), label.slice(sp + 1)] : [label];
+            ctx.fillStyle = pal.ink;
+            ctx.font = '800 14.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            lines.forEach((ln, i) => ctx.fillText(ln, x, y + (lines.length > 1 ? 10 + i * 17 : 18)));
+          } else {
+            n._inside = false;
+          }
+          ctx.restore();
+          if (n.sub) {
+            ctx.save();
+            ctx.font = '600 11px "JetBrains Mono", monospace';
+            ctx.fillStyle = '#6F6961'; ctx.textAlign = 'center';
+            ctx.fillText(n.sub, x, y + R + 28);
+            ctx.restore();
+          }
         }
 
         // Server CPU utilization pill & queue dots
@@ -1925,20 +2088,20 @@
           const bars = Math.round(u / 20);
           const barStr = '='.repeat(bars) + '-'.repeat(5 - bars);
           const pillBg = u >= 85 ? '#FDE2E1' : (u >= 70 ? '#FDECC8' : '#DDF3E4');
-          this.drawPill(x, y - 42, `⚙ ${barStr} ${u}%`, pillBg, '#1F1E1A', 10);
+          this.drawUtilPill(x, y - 88, u, pal);
 
           // Queue dots stacking outside server when util >= 70
           if (u >= 70) {
             const qCount = u >= 90 ? 6 : (u >= 80 ? 4 : 2);
             for (let i = 0; i < qCount; i++) {
-              const qx = x - 42 - (i % 3) * 11;
-              const qy = y - 6 + Math.floor(i / 3) * 11 + Math.sin(this.time * 4 + i) * 1.5;
+              const qx = x - 80 - (i % 3) * 14;
+              const qy = y + 6 + Math.floor(i / 3) * 14 + Math.sin(this.time * 4 + i) * 1.5;
               ctx.save();
               ctx.fillStyle = u >= 85 ? '#EF4444' : '#FB923C';
               ctx.strokeStyle = pal.ink;
               ctx.lineWidth = 1.4;
               ctx.beginPath();
-              ctx.arc(qx, qy, 4.3, 0, Math.PI * 2);
+              ctx.arc(qx, qy, 6, 0, Math.PI * 2);
               ctx.fill(); ctx.stroke();
               ctx.restore();
             }
@@ -1958,13 +2121,14 @@
           ctx.restore();
         }
 
-        // Label below node
-        if (n.label) {
+        // Label below node (skipped when the name is drawn inside the cube, or a users badge is shown)
+        const isHex = !['users','db','storage','cache','service','lb','dns','cdn','queue','shield','ring','pipeline'].includes(t);
+        if (n.label && !(isHex && n._inside) && !(t === 'users' && n.badge)) {
           ctx.save();
           ctx.font = '700 11.5px "JetBrains Mono", monospace';
           ctx.fillStyle = pal.ink;
           ctx.textAlign = 'center';
-          ctx.fillText(n.label, x, y + (t === 'ring' ? 58 : 38));
+          ctx.fillText(n.label, x, y + (t === 'ring' ? 58 : (t === 'users' ? 56 : (isHex ? 84 : 40))));
           ctx.restore();
         }
       }
@@ -2244,7 +2408,7 @@
               { l: 'THROUGHPUT', v: '50 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '10%', c: 'green' }
             ],
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Active Traffic', badge: '1,000 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server', util: 10 }],
+              nodes: [{ id: 'u', type: 'users', x: 0.32, y: 0.64, label: 'Active Traffic', badge: '1,000 users' }, { id: 's', type: 'server', x: 0.70, y: 0.40, label: 'App Server', util: 10 }],
               links: [{ from: 'u', to: 's', kind: 'request', count: 3 }, { from: 's', to: 'u', kind: 'response', count: 2 }]
             }
           },
@@ -2267,8 +2431,9 @@
               { l: 'THROUGHPUT', v: '350 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '70%', c: 'amber' }
             ],
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server', util: 70 }],
-              links: [{ from: 'u', to: 's', kind: 'request', count: 4 }, { from: 's', to: 'u', kind: 'response', count: 3 }]
+              nodes: [{ id: 'u', type: 'users', x: 0.32, y: 0.64, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.70, y: 0.40, label: 'App Server', util: 70 }],
+              links: [{ from: 'u', to: 's', kind: 'request', count: 4 }, { from: 's', to: 'u', kind: 'response', count: 3 }],
+              chart: { util: 70 }
             }
           },
           {
@@ -2281,8 +2446,9 @@
               { l: 'THROUGHPUT', v: '480 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '96%', c: 'red' }
             ],
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Traffic Spike', badge: '9,600 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server', util: 96 }],
-              links: [{ from: 'u', to: 's', kind: 'slow', count: 6 }, { from: 's', to: 'u', kind: 'error', count: 2 }]
+              nodes: [{ id: 'u', type: 'users', x: 0.32, y: 0.64, label: 'Traffic Spike', badge: '9,600 users' }, { id: 's', type: 'server', x: 0.70, y: 0.40, label: 'App Server', util: 96 }],
+              links: [{ from: 'u', to: 's', kind: 'slow', count: 6 }, { from: 's', to: 'u', kind: 'error', count: 2 }],
+              chart: { util: 96 }
             }
           },
           {
@@ -2307,7 +2473,7 @@
               footer: 'the average hides the slow 1%'
             },
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.24, y: 0.52, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.66, y: 0.44, label: 'App Server', util: 70 }],
+              nodes: [{ id: 'u', type: 'users', x: 0.32, y: 0.64, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.70, y: 0.40, label: 'App Server', util: 70 }],
               links: [{ from: 'u', to: 's', kind: 'slow', count: 4 }, { from: 's', to: 'u', kind: 'response', count: 3 }]
             }
           },
@@ -2350,8 +2516,9 @@
               { l: 'THROUGHPUT', v: '350 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '35%', c: 'green' }
             ],
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server (8 cores)', util: 35 }],
-              links: [{ from: 'u', to: 's', kind: 'request', count: 3 }, { from: 's', to: 'u', kind: 'response', count: 3 }]
+              nodes: [{ id: 'u', type: 'users', x: 0.32, y: 0.64, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.70, y: 0.40, label: 'App Server', sub: '8 cores', util: 35 }],
+              links: [{ from: 'u', to: 's', kind: 'request', count: 3 }, { from: 's', to: 'u', kind: 'response', count: 3 }],
+              chart: { util: 35 }
             }
           },
           {
