@@ -1135,48 +1135,42 @@
     }
 
     /* =====================================================================
-       MY NOTES TAB (expandable summaries)
+       PER-STEP NOTES (expandable, shown under WHAT CHANGED)
        ===================================================================== */
-    .notes-actions { display: flex; gap: 8px; }
-    .notes-list { display: flex; flex-direction: column; gap: 12px; }
-    .note-item { padding: 0; overflow: hidden; }
+    .step-notes { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .note-item {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
     .note-item > summary {
       list-style: none;
       cursor: pointer;
-      padding: 14px 18px;
-      font-size: 15.5px;
-      font-weight: 800;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .note-item > summary::-webkit-details-marker { display: none; }
-    .note-item > summary::after {
-      content: '+';
-      margin-left: auto;
-      font-family: var(--font-mono);
-      font-size: 18px;
-      color: var(--ink-muted);
-    }
+    .note-item > summary::after { content: '+'; margin-left: auto; font-family: var(--font-mono); font-size: 16px; color: var(--ink-muted); }
     .note-item[open] > summary::after { content: '\2212'; }
     .note-item[open] > summary { border-bottom: 1px solid var(--border); }
-    .note-body { padding: 14px 18px 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink-muted); }
-    .note-body p { margin-bottom: 10px; }
-    .note-body ul { margin: 0 0 10px 20px; }
-    .note-body li { margin-bottom: 5px; }
+    .note-body { padding: 10px 12px 12px; font-size: 12.5px; line-height: 1.55; color: var(--ink-muted); }
+    .note-body p { margin-bottom: 8px; }
+    .note-body ul { margin: 0 0 8px 18px; }
+    .note-body li { margin-bottom: 4px; }
     .note-body strong { color: var(--ink); }
-    .note-body h4 { font-size: 13px; color: var(--ink); margin: 14px 0 6px; }
-    .notes-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 8px 0 12px; }
-    .notes-table th, .notes-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
-    .notes-table th {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      color: var(--ink-subtle);
-    }
+    .note-body h4 { font-size: 12px; color: var(--ink); margin: 10px 0 5px; }
+    .note-body .callout { color: var(--ink); }
+    .notes-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 6px 0 10px; }
+    .notes-table th, .notes-table td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+    .notes-table th { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--ink-subtle); }
     .notes-table td { font-family: var(--font-mono); }
     .notes-table td:first-child { font-family: inherit; font-weight: 600; color: var(--ink); }
-    .note-body .callout { color: var(--ink); }
   </style>
 </head>
 <body>
@@ -1201,7 +1195,6 @@
         <button class="nav-tab" data-tab="practice">⚙️ Practice</button>
         <button class="nav-tab" data-tab="lab">🧪 Design Lab</button>
         <button class="nav-tab" data-tab="cheatsheets">📋 Cheatsheets</button>
-        <button class="nav-tab" data-tab="notes">📝 My Notes</button>
       </nav>
     </div>
     <div class="nav-right">
@@ -1313,6 +1306,7 @@
             <div class="changed-title">WHAT CHANGED</div>
             <ul class="changed-list" id="changedList"></ul>
           </div>
+          <div class="step-notes" id="stepNotes" style="display:none;"></div>
           <div class="nav-actions">
             <button class="btn-back" id="btnStepBack">← Back</button>
             <button class="btn-next" id="btnStepNext">Next →</button>
@@ -1404,115 +1398,6 @@
         </div>
       </div>
       <div class="cheat-grid" id="cheatGrid"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       VIEW 5: MY NOTES (EXPANDABLE SUMMARIES OF DOUBTS)
-       =================================================================== -->
-  <section id="view-notes" class="view">
-    <div class="container-wide">
-      <div class="page-head">
-        <div>
-          <h1 class="page-title">My Notes</h1>
-          <div class="page-sub">Doubts I had while learning, with short answers. Click a topic to expand.</div>
-        </div>
-        <div class="notes-actions">
-          <button class="ink-pill-btn" id="notesExpandAll">Expand all</button>
-          <button class="ink-pill-btn" id="notesCollapseAll">Collapse all</button>
-        </div>
-      </div>
-      <div class="notes-list">
-
-        <details class="card note-item">
-          <summary>🚦 Why adding capacity doesn't raise throughput</summary>
-          <div class="note-body">
-            <p>Same demand before and after: <strong>7,000 users = 350 req/s</strong>. The 4-core server was at 70% utilization, so it was already finishing all 350 req/s. It cannot finish more requests than users send.</p>
-            <h4>Two meanings of "throughput"</h4>
-            <ul>
-              <li><strong>Observed throughput:</strong> requests completed right now. This is what the dashboard counter shows. It stays at 350 req/s.</li>
-              <li><strong>Maximum throughput (capacity):</strong> the most the server could finish per second at 100% load. Doubling the cores doubled this.</li>
-            </ul>
-            <table class="notes-table">
-              <thead><tr><th>Metric</th><th>4 cores</th><th>8 cores</th></tr></thead>
-              <tbody>
-                <tr><td>Incoming demand (req/s)</td><td>350</td><td>350</td></tr>
-                <tr><td>Observed throughput (req/s)</td><td>350</td><td>350</td></tr>
-                <tr><td>Utilization (%)</td><td>70</td><td>35</td></tr>
-                <tr><td>Max throughput (req/s) = 350 ÷ utilization</td><td>500</td><td>1,000</td></tr>
-                <tr><td>p50 latency (ms)</td><td>160</td><td>120</td></tr>
-                <tr><td>p99 latency (ms)</td><td>600</td><td>190</td></tr>
-              </tbody>
-            </table>
-            <p><strong>Analogy:</strong> a highway going from 4 to 8 lanes lets more cars pass per hour. If only 350 cars enter, only 350 exit, but there is less congestion.</p>
-            <div class="callout key-idea">
-              <div class="callout-title">💡 KEY IDEA</div>
-              Extra capacity buys <strong>lower latency and headroom</strong>. Observed throughput only rises when demand is higher than what the old server could handle.
-            </div>
-          </div>
-        </details>
-
-        <details class="card note-item">
-          <summary>🔥 What happens at 600 req/s on the 4-core server</summary>
-          <div class="note-body">
-            <p>The 4-core ceiling is about 500 req/s, so 600 req/s is overload. Utilization is stuck at 100%.</p>
-            <ul>
-              <li><strong>Throughput caps at 500 req/s</strong> or even drops, because juggling too many requests costs extra CPU (context switching, memory pressure).</li>
-              <li><strong>Queue grows forever:</strong> 600 arrive, 500 leave, so 100 more requests pile up every second. It never drains.</li>
-              <li><strong>Latency climbs</strong> without limit as each new request waits behind a longer line.</li>
-              <li><strong>Failures:</strong> once the queue buffer is full, the server returns errors (e.g. HTTP 503) or runs out of memory. Timeouts plus automatic client retries push traffic even above 600 req/s.</li>
-            </ul>
-            <div class="callout key-idea">
-              <div class="callout-title">💡 KEY IDEA</div>
-              This is the case where more capacity <strong>does</strong> raise observed throughput. With 8 cores (1,000 req/s ceiling), throughput goes from 500 to 600 req/s, the queue drains, and utilization settles at 60%.
-            </div>
-          </div>
-        </details>
-
-        <details class="card note-item">
-          <summary>⏱️ Why latency rises even at 70% utilization</summary>
-          <div class="note-body">
-            <p>A server does not need to be 100% busy for requests to wait. Two things form queues early:</p>
-            <ul>
-              <li><strong>Micro-bursts:</strong> 350 req/s is an average. Arrivals are random, so several can land in the same millisecond. If all cores are busy, the extra ones wait.</li>
-              <li><strong>Uneven work:</strong> a slow request holds a core, and fast requests behind it get stuck.</li>
-            </ul>
-            <p>Headroom absorbs both. In the example, going from 70% to 35% utilization dropped p50 from 160 ms to 120 ms and p99 from 600 ms to 190 ms.</p>
-            <div class="callout key-idea">
-              <div class="callout-title">💡 KEY IDEA</div>
-              Teams keep servers well below 100% utilization on purpose. The spare capacity is what keeps queues, and tail latency, small.
-            </div>
-          </div>
-        </details>
-
-        <details class="card note-item">
-          <summary>📦 Why batching gives 25x throughput (not 100x)</summary>
-          <div class="note-body">
-            <p>Every INSERT pays a <strong>fixed cost</strong> (network round-trip, SQL parse and plan, locks, commit to disk) plus a small <strong>per-row cost</strong>. With 1 row per INSERT, most of the time goes to the fixed cost.</p>
-            <table class="notes-table">
-              <thead><tr><th>Mode</th><th>Statements/s</th><th>Rows/statement</th><th>Rows/s</th></tr></thead>
-              <tbody>
-                <tr><td>Unbatched</td><td>2,000</td><td>1</td><td>2,000</td></tr>
-                <tr><td>Batched</td><td>500</td><td>100</td><td>50,000</td></tr>
-              </tbody>
-            </table>
-            <p>A 100-row statement takes about 4x longer than a 1-row statement, so statements/s falls from 2,000 to 500. But it carries 100x the rows: 100 ÷ 4 = <strong>25x</strong>.</p>
-            <h4>Where does 500 statements/s come from?</h4>
-            <p>It is a measured cost, not derived from the 50,000. The lesson gives 50,000 rows/s as a benchmark. Rows/s = statements/s × rows per statement, so 500 × 100 = 50,000 (not the other way around).</p>
-            <p>An illustrative cost model that gives these numbers (made-up figures, the lesson does not state them):</p>
-            <ul>
-              <li>Fixed overhead 0.485 ms + per-row 0.015 ms</li>
-              <li>1 row: 0.485 + 1 × 0.015 = 0.5 ms, so 2,000 statements/s</li>
-              <li>100 rows: 0.485 + 100 × 0.015 ≈ 2 ms, so 500 statements/s</li>
-            </ul>
-            <div class="callout watch-out">
-              <div class="callout-title">⚠️ TRADE-OFF</div>
-              To fill a batch of 100, the writer holds events for up to 50 ms. Fine for analytics, logs and bulk imports. Bad for a user waiting on a button click.
-            </div>
-          </div>
-        </details>
-
-      </div>
     </div>
   </section>
 
@@ -2227,6 +2112,19 @@
             short: 'Hockey stick', tag: 'PROBLEM', headline: 'Above 70%, latency explodes nonlinearly',
             body: ['Random bursts of arrivals mean requests start waiting in a queue. By queueing theory, wait time scales with ρ / (1 - ρ): at 90% CPU, queues are 9× longer than at 50%!'],
             callout: { type: 'watch-out', title: 'WATCH OUT', text: 'Never size production servers for 95% CPU. Auto-scale around 60–70% to stay ahead of the hockey-stick knee.' },
+            notes: [
+              { title: `⏱️ Why latency rises even at 70% utilization`, html: `<p><em>Numbers are from the screenshot version of this lesson and may differ from the figures in this step.</em></p>
+<p>A server does not need to be 100% busy for requests to wait. Two things form queues early:</p>
+            <ul>
+              <li><strong>Micro-bursts:</strong> 350 req/s is an average. Arrivals are random, so several can land in the same millisecond. If all cores are busy, the extra ones wait.</li>
+              <li><strong>Uneven work:</strong> a slow request holds a core, and fast requests behind it get stuck.</li>
+            </ul>
+            <p>Headroom absorbs both. In the example, going from 70% to 35% utilization dropped p50 from 160 ms to 120 ms and p99 from 600 ms to 190 ms.</p>
+            <div class="callout key-idea">
+              <div class="callout-title">💡 KEY IDEA</div>
+              Teams keep servers well below 100% utilization on purpose. The spare capacity is what keeps queues, and tail latency, small.
+            </div>` }
+            ],
             changed: [{ s: '↘', t: 'Queueing delay pushes p99 to 1,450 ms' }, { s: '~', t: 'Waiting dots pile up outside the server' }],
             metrics: [
               { l: 'P50 LATENCY', v: '320 ms', c: 'amber' }, { l: 'P99 LATENCY', v: '1,450 ms', c: 'red' },
@@ -2267,6 +2165,43 @@
             short: 'Add capacity', tag: 'MECHANISM', headline: 'Adding a second server crushes the queue',
             body: ['Putting a Load Balancer in front of 2 App Servers splits the 350 req/s in half. Each server drops to 35% CPU, queues vanish, and p99 plummets from 600 ms to 95 ms.'],
             callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Horizontal scaling reduces utilization per node, which dramatically improves tail latency.' },
+            notes: [
+              { title: `🚦 Why adding capacity doesn't raise throughput`, html: `<p><em>Numbers are from the screenshot version of this lesson and may differ from the figures in this step.</em></p>
+<p>Same demand before and after: <strong>7,000 users = 350 req/s</strong>. The 4-core server was at 70% utilization, so it was already finishing all 350 req/s. It cannot finish more requests than users send.</p>
+            <h4>Two meanings of "throughput"</h4>
+            <ul>
+              <li><strong>Observed throughput:</strong> requests completed right now. This is what the dashboard counter shows. It stays at 350 req/s.</li>
+              <li><strong>Maximum throughput (capacity):</strong> the most the server could finish per second at 100% load. Doubling the cores doubled this.</li>
+            </ul>
+            <table class="notes-table">
+              <thead><tr><th>Metric</th><th>4 cores</th><th>8 cores</th></tr></thead>
+              <tbody>
+                <tr><td>Incoming demand (req/s)</td><td>350</td><td>350</td></tr>
+                <tr><td>Observed throughput (req/s)</td><td>350</td><td>350</td></tr>
+                <tr><td>Utilization (%)</td><td>70</td><td>35</td></tr>
+                <tr><td>Max throughput (req/s) = 350 ÷ utilization</td><td>500</td><td>1,000</td></tr>
+                <tr><td>p50 latency (ms)</td><td>160</td><td>120</td></tr>
+                <tr><td>p99 latency (ms)</td><td>600</td><td>190</td></tr>
+              </tbody>
+            </table>
+            <p><strong>Analogy:</strong> a highway going from 4 to 8 lanes lets more cars pass per hour. If only 350 cars enter, only 350 exit, but there is less congestion.</p>
+            <div class="callout key-idea">
+              <div class="callout-title">💡 KEY IDEA</div>
+              Extra capacity buys <strong>lower latency and headroom</strong>. Observed throughput only rises when demand is higher than what the old server could handle.
+            </div>` },
+              { title: `🔥 What happens at 600 req/s on the 4-core server`, html: `<p><em>Numbers are from the screenshot version of this lesson and may differ from the figures in this step.</em></p>
+<p>The 4-core ceiling is about 500 req/s, so 600 req/s is overload. Utilization is stuck at 100%.</p>
+            <ul>
+              <li><strong>Throughput caps at 500 req/s</strong> or even drops, because juggling too many requests costs extra CPU (context switching, memory pressure).</li>
+              <li><strong>Queue grows forever:</strong> 600 arrive, 500 leave, so 100 more requests pile up every second. It never drains.</li>
+              <li><strong>Latency climbs</strong> without limit as each new request waits behind a longer line.</li>
+              <li><strong>Failures:</strong> once the queue buffer is full, the server returns errors (e.g. HTTP 503) or runs out of memory. Timeouts plus automatic client retries push traffic even above 600 req/s.</li>
+            </ul>
+            <div class="callout key-idea">
+              <div class="callout-title">💡 KEY IDEA</div>
+              This is the case where more capacity <strong>does</strong> raise observed throughput. With 8 cores (1,000 req/s ceiling), throughput goes from 500 to 600 req/s, the queue drains, and utilization settles at 60%.
+            </div>` }
+            ],
             changed: [{ s: '+', t: 'Added Load Balancer + App Server 2' }, { s: '↘', t: 'p99 dropped from 600 ms to 95 ms' }],
             metrics: [
               { l: 'P50 LATENCY', v: '52 ms', c: 'green' }, { l: 'P99 LATENCY', v: '95 ms', c: 'green' },
@@ -2328,6 +2263,30 @@
             short: 'Batching', tag: 'TRADEOFF', headline: 'Batching trades latency for throughput',
             body: ['Instead of writing 1 row per network call, batching 50 events into 1 call amortizes network and disk overhead — boosting throughput 10× at the cost of a small 20 ms wait.'],
             callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Kafka, analytics pipelines, and write-ahead logs rely on batching to achieve millions of writes/sec.' },
+            notes: [
+              { title: `📦 Why batching gives 25x throughput (not 100x)`, html: `<p><em>Numbers are from the screenshot version of this lesson and may differ from the figures in this step.</em></p>
+<p>Every INSERT pays a <strong>fixed cost</strong> (network round-trip, SQL parse and plan, locks, commit to disk) plus a small <strong>per-row cost</strong>. With 1 row per INSERT, most of the time goes to the fixed cost.</p>
+            <table class="notes-table">
+              <thead><tr><th>Mode</th><th>Statements/s</th><th>Rows/statement</th><th>Rows/s</th></tr></thead>
+              <tbody>
+                <tr><td>Unbatched</td><td>2,000</td><td>1</td><td>2,000</td></tr>
+                <tr><td>Batched</td><td>500</td><td>100</td><td>50,000</td></tr>
+              </tbody>
+            </table>
+            <p>A 100-row statement takes about 4x longer than a 1-row statement, so statements/s falls from 2,000 to 500. But it carries 100x the rows: 100 ÷ 4 = <strong>25x</strong>.</p>
+            <h4>Where does 500 statements/s come from?</h4>
+            <p>It is a measured cost, not derived from the 50,000. The lesson gives 50,000 rows/s as a benchmark. Rows/s = statements/s × rows per statement, so 500 × 100 = 50,000 (not the other way around).</p>
+            <p>An illustrative cost model that gives these numbers (made-up figures, the lesson does not state them):</p>
+            <ul>
+              <li>Fixed overhead 0.485 ms + per-row 0.015 ms</li>
+              <li>1 row: 0.485 + 1 × 0.015 = 0.5 ms, so 2,000 statements/s</li>
+              <li>100 rows: 0.485 + 100 × 0.015 ≈ 2 ms, so 500 statements/s</li>
+            </ul>
+            <div class="callout watch-out">
+              <div class="callout-title">⚠️ TRADE-OFF</div>
+              To fill a batch of 100, the writer holds events for up to 50 ms. Fine for analytics, logs and bulk imports. Bad for a user waiting on a button click.
+            </div>` }
+            ],
             changed: [{ s: '+', t: 'Throughput jumped 6× via 50-item batches' }, { s: '~', t: 'Added +20 ms batching window' }],
             metrics: [
               { l: 'BATCH SIZE', v: '50 events', c: 'purple' }, { l: 'THROUGHPUT', v: '2,100 req/s', c: 'green' },
@@ -3301,6 +3260,17 @@
         return `<li><span class="delta-sym ${cls}">${c.s}</span><span>${c.t}</span></li>`;
       }).join('');
 
+      // My notes for this step
+      const notesEl = document.getElementById('stepNotes');
+      if (step.notes && step.notes.length) {
+        notesEl.innerHTML = '<div class="changed-title">MY NOTES</div>' + step.notes.map(n => `
+          <details class="note-item"><summary>${n.title}</summary><div class="note-body">${n.html}</div></details>
+        `).join('');
+        notesEl.style.display = 'block';
+      } else {
+        notesEl.style.display = 'none';
+      }
+
       // Back / Next buttons
       document.getElementById('btnStepBack').disabled = state.stepIdx === 0;
       const btnNext = document.getElementById('btnStepNext');
@@ -3557,9 +3527,6 @@
     }
 
     document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-
-    document.getElementById('notesExpandAll').addEventListener('click', () => document.querySelectorAll('.note-item').forEach(d => d.open = true));
-    document.getElementById('notesCollapseAll').addEventListener('click', () => document.querySelectorAll('.note-item').forEach(d => d.open = false));
     document.getElementById('brandHome').addEventListener('click', () => switchTab('learn'));
 
     document.getElementById('themeToggle').addEventListener('click', () => {
