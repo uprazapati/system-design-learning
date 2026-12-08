@@ -1326,6 +1326,65 @@
       .search-trigger { min-width: auto; }
       .search-trigger span.search-text { display: none; }
     }
+    /* =====================================================================
+       FIT-TO-SCREEN LESSON LAYOUT + COMPACT SIDEBAR / TILES
+       ===================================================================== */
+    .term { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 62%, var(--green-bg) 62%); }
+    .tag-SETUP { background: var(--card); color: var(--ink); border-color: var(--ink); }
+    .tag-SOLUTION { background: var(--green-bg); color: #24521C; border-color: #7FA865; }
+    .top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .top-row .metrics-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; flex: 1; }
+    .top-row .stage-controls { position: static; flex: none; }
+    .metric-card, .metric-card[data-color] { flex: none; min-width: 108px; padding: 6px 12px; border-left: 3px solid var(--green-accent); }
+    .metric-card[data-color="amber"] { border-left-color: var(--amber-accent); }
+    .metric-card[data-color="red"] { border-left-color: var(--red-accent); }
+    .metric-card[data-color="blue"] { border-left-color: var(--blue-accent); }
+    .metric-card[data-color="purple"] { border-left-color: var(--purple-accent); }
+    .metric-card[data-color="teal"] { border-left-color: var(--teal-accent); }
+    .metric-label { white-space: nowrap; }
+    .metric-label::before { display: none; }
+    .metric-value { font-size: 15px; }
+    .lesson-title { font-size: 28px; }
+    .lesson-header { margin-bottom: 10px; }
+    .sidebar-header { padding: 2px 8px 6px; }
+    .sidebar-title { font-size: 15px; }
+    .sidebar-scroll { padding: 4px 6px; }
+    .module-btn { padding: 4px 6px; font-size: 12.5px; }
+    .module-lessons { margin-left: 14px; }
+    .lesson-item { padding: 4px 8px; font-size: 12px; margin: 1px 0; }
+    .lesson-item .done-ico { color: var(--green-accent); }
+    .sidebar-footer { padding: 8px 12px; margin-top: 4px; }
+    @media (min-width: 1201px) {
+      .learn-grid { height: calc(100vh - 64px); padding: 14px 18px; align-items: stretch; }
+      .sidebar { position: static; max-height: none; height: 100%; }
+      .sidebar-scroll { flex: 1; min-height: 0; }
+      .center-col { height: 100%; min-height: 0; }
+      .lesson-card { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 18px; }
+      .stage-wrap { flex: 1; height: auto; min-height: 220px; }
+      .stepper-card { flex: none; padding: 10px 16px; }
+      .right-col { position: static; height: 100%; overflow-y: auto; }
+    }
+    /* closer match to the reference proportions */
+    .legend-dot { background: var(--ink-subtle); border: 1.5px solid var(--ink); width: 10px; height: 10px; }
+    .legend-row { gap: 16px; font-size: 11.5px; }
+    .lesson-header { flex-wrap: nowrap; align-items: flex-start; }
+    .lesson-header > div:first-child { min-width: 0; flex: 1; }
+    .meta-pills { flex: none; flex-wrap: nowrap; }
+    .lesson-subtitle { font-size: 12px; }
+    .stage-overlay { min-width: 0; width: 232px; font-size: 10.5px; padding: 8px 10px; }
+    .metric-card, .metric-card[data-color] { min-width: 96px; padding: 5px 10px; }
+    .metric-label { font-size: 9px; }
+    .metric-value { font-size: 14px; }
+    .explain-card { padding: 16px 18px; }
+    .explain-headline { font-size: 20px; }
+    .explain-body p { font-size: 12px; }
+    .callout { font-size: 11.5px; padding: 12px; }
+    @media (min-width: 1201px) {
+      .learn-grid { grid-template-columns: clamp(236px, 17vw, 300px) minmax(0, 1fr) clamp(292px, 22vw, 400px); gap: 14px; }
+      .lesson-item { font-size: 11.5px; gap: 6px; }
+      .module-btn { font-size: 12px; }
+      .module-meta { font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -1399,29 +1458,24 @@
             <div class="meta-pills" id="lessonMetaPills"></div>
           </div>
 
-          <!-- 4 LIVE METRIC CARDS -->
-          <div class="metrics-grid" id="metricsGrid"></div>
+          <!-- LIVE METRIC CARDS + CONTROLS -->
+          <div class="top-row">
+            <div class="metrics-grid" id="metricsGrid"></div>
+            <div class="stage-controls">
+              <button class="stage-btn" id="btnReplay"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4.5h4.5"/></svg> Replay</button>
+              <button class="stage-btn" id="btnPause"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg> Pause</button>
+              <button class="stage-btn" id="btnComplete" style="display:none;">✓ Complete</button>
+            </div>
+          </div>
 
           <!-- INTERACTIVE ISOMETRIC CANVAS -->
           <div class="stage-wrap">
             <canvas id="learnCanvas"></canvas>
-            <div class="stage-controls">
-              <button class="stage-btn" id="btnReplay">↻ Replay</button>
-              <button class="stage-btn" id="btnPause">⏸ Pause</button>
-              <button class="stage-btn" id="btnComplete">✓ Complete</button>
-            </div>
             <div class="stage-overlay" id="stageOverlay" style="display:none;"></div>
           </div>
 
           <!-- LEGEND ROW -->
-          <div class="legend-row">
-            <span class="legend-item"><span class="legend-dot" style="border-color:#3B82F6;"></span>request</span>
-            <span class="legend-item"><span class="legend-dot" style="border-color:#22C55E;"></span>response</span>
-            <span class="legend-item"><span class="legend-dot" style="border-color:#F59E0B;"></span>slow request</span>
-            <span class="legend-item"><span class="legend-dot" style="border-color:#FB923C;"></span>waiting in queue</span>
-            <span class="legend-item"><span class="legend-dot" style="border-color:#A855F7;"></span>cache hit</span>
-            <span class="legend-item"><span class="legend-dot" style="border-color:#EF4444;"></span>error / drop</span>
-          </div>
+          <div class="legend-row" id="legendRow"></div>
 
           <!-- SANDBOX SLIDERS BAR -->
           <div class="sandbox-bar" id="sandboxBar">
@@ -1784,6 +1838,22 @@
         if (this.scene.chart && this.w >= 620) this.drawLatencyChart(this.scene.chart.util, pal);
       }
 
+      roundPoly(pts, r) {
+        const ctx = this.ctx; const n = pts.length;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const p0 = pts[(i + n - 1) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+          const v1 = [p0[0] - p1[0], p0[1] - p1[1]], v2 = [p2[0] - p1[0], p2[1] - p1[1]];
+          const l1 = Math.hypot(v1[0], v1[1]), l2 = Math.hypot(v2[0], v2[1]);
+          const rr = Math.min(r, l1 / 2, l2 / 2);
+          const a = [p1[0] + v1[0] / l1 * rr, p1[1] + v1[1] / l1 * rr];
+          const b = [p1[0] + v2[0] / l2 * rr, p1[1] + v2[1] / l2 * rr];
+          if (i === 0) ctx.moveTo(a[0], a[1]); else ctx.lineTo(a[0], a[1]);
+          ctx.quadraticCurveTo(p1[0], p1[1], b[0], b[1]);
+        }
+        ctx.closePath();
+      }
+
       drawUtilPill(x, y, u, pal) {
         const ctx = this.ctx;
         const w = 100, h = 30;
@@ -1966,22 +2036,25 @@
         const t = n.type || 'server';
 
         if (t === 'users') {
-          const pw = 190, ph = 98, th = 10;
-          const diamond = (dy) => { ctx.beginPath(); ctx.moveTo(x, y - ph / 2 + dy); ctx.lineTo(x + pw / 2, y + dy); ctx.lineTo(x, y + ph / 2 + dy); ctx.lineTo(x - pw / 2, y + dy); ctx.closePath(); };
+          const pw = 200, ph = 104, th = 14;
+          const dia = (dy) => [[x, y - ph / 2 + dy], [x + pw / 2, y + dy], [x, y + ph / 2 + dy], [x - pw / 2, y + dy]];
           ctx.save();
           ctx.lineJoin = 'round';
           ctx.lineWidth = 2.2;
           ctx.strokeStyle = pal.ink;
           ctx.fillStyle = pal.shadow;
-          ctx.beginPath(); ctx.ellipse(x, y + ph / 2 + th + 6, pw * 0.5, 13, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(x, y + ph / 2 + th + 6, pw * 0.52, 13, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = pal.trayEdge;
-          diamond(th); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(x - pw / 2, y); ctx.lineTo(x, y + ph / 2); ctx.lineTo(x, y + ph / 2 + th); ctx.lineTo(x - pw / 2, y + th); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(x + pw / 2, y); ctx.lineTo(x, y + ph / 2); ctx.lineTo(x, y + ph / 2 + th); ctx.lineTo(x + pw / 2, y + th); ctx.closePath(); ctx.fill(); ctx.stroke();
+          for (let d = th; d >= 0; d -= 1) { this.roundPoly(dia(d), 22); ctx.fill(); }
+          this.roundPoly(dia(th), 22); ctx.stroke();
           ctx.fillStyle = pal.tray;
-          diamond(0); ctx.fill(); ctx.stroke();
-          const colors = ['#CBBAE6', '#A9C5E8', '#F4C9A0', '#CFE3B2', '#F3D58A', '#F2B5B0'];
-          const spots = [[-50, -2], [-30, -13], [-10, -21], [12, -16], [34, -7], [52, 1], [-35, 10], [-12, 4], [13, 10], [37, 14]];
+          this.roundPoly(dia(0), 22); ctx.fill(); ctx.stroke();
+          const num = parseInt(String(n.badge || '').replace(/[^0-9]/g, ''), 10) || 0;
+          const spots5 = [[-36, 7], [-14, -12], [-2, 3], [18, -7], [38, 7]];
+          const spots7 = [[-44, 4], [-24, -10], [-6, -17], [14, -9], [34, -1], [-20, 8], [10, 8]];
+          const spots10 = [[-50, -2], [-30, -13], [-10, -21], [12, -16], [34, -7], [52, 1], [-35, 10], [-12, 4], [13, 10], [37, 14]];
+          const spots = num && num <= 2000 ? spots5 : (num && num <= 5000 ? spots7 : spots10);
+          const colors = ['#F3D58A', '#F4C9A0', '#CFE3B2', '#CBBAE6', '#A9C5E8', '#F2B5B0'];
           spots.slice().sort((p, q) => p[1] - q[1]).forEach(([ox, oy], i) => {
             const bob = Math.sin(this.time * 2.2 + i * 1.7) * 0.9;
             const fx = x + ox, fy = y + oy + bob;
@@ -2046,13 +2119,16 @@
           ctx.fillStyle = pal.shadow;
           ctx.beginPath(); ctx.ellipse(x, y + R + 8, R * 0.95, 13, 0, 0, Math.PI * 2); ctx.fill();
           const poly = (pts) => { ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); };
+          ctx.save();
+          this.roundPoly(P, 16); ctx.clip();
           ctx.fillStyle = pal.serverTop; poly([P[0], P[1], [x, y], P[5]]); ctx.fill();
           ctx.fillStyle = pal.server; poly([P[5], [x, y], P[3], P[4]]); ctx.fill();
           ctx.fillStyle = pal.serverRight; poly([P[1], P[2], P[3], [x, y]]); ctx.fill();
-          ctx.strokeStyle = pal.ink; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.6;
+          ctx.strokeStyle = pal.ink; ctx.globalAlpha = 0.28; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.moveTo(P[5][0], P[5][1]); ctx.lineTo(x, y); ctx.lineTo(P[1][0], P[1][1]); ctx.moveTo(x, y); ctx.lineTo(P[3][0], P[3][1]); ctx.stroke();
-          ctx.globalAlpha = 1; ctx.lineWidth = 3.2;
-          poly(P); ctx.stroke();
+          ctx.restore();
+          ctx.strokeStyle = pal.ink; ctx.globalAlpha = 1; ctx.lineWidth = 3.2;
+          this.roundPoly(P, 16); ctx.stroke();
           // server icon
           ctx.lineWidth = 2; ctx.fillStyle = pal.card;
           [[-24], [-11]].forEach(([dy]) => { ctx.beginPath(); ctx.roundRect(x - 15, y + dy - 6, 30, 11.5, 3.5); ctx.fill(); ctx.stroke(); });
@@ -2399,9 +2475,9 @@
         ],
         steps: [
           {
-            short: 'Two numbers', tag: 'INSIGHT', headline: 'Two different questions',
-            body: ['Latency: how long ONE request takes, from leaving the user to the answer coming back (about 120 ms here).', 'Throughput: how many requests the system finishes per second (50 req/s here).', 'On a highway, latency is how long your drive takes and throughput is how many cars pass per hour. Extra lanes let more cars through, but on an empty road they do not get you there sooner.'],
-            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Optimizing for latency (faster individual trip) and throughput (more trips per second) often require different techniques.' },
+            short: 'Two numbers', tag: 'SETUP', headline: 'Two different questions',
+            body: ['<span class="term">Latency</span>: how long does <em>one</em> request take, from leaving the user to the answer coming back? Watch one dot go out and return.', '<span class="term">Throughput</span>: how many requests does the system finish <em>per second</em>? Count the dots.'],
+            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Think of a highway: latency is how long your drive takes, and throughput is how many cars pass per hour. Extra lanes let more cars through, but on an empty road they do not get you there any sooner.' },
             changed: [{ s: '+', t: 'Baseline: 1,000 users → 50 req/s at 10% CPU' }, { s: '~', t: 'About 120 ms per round trip' }],
             metrics: [
               { l: 'P50 LATENCY', v: '120 ms', c: 'green' }, { l: 'P99 LATENCY', v: '180 ms', c: 'green' },
@@ -2409,7 +2485,7 @@
             ],
             scene: {
               nodes: [{ id: 'u', type: 'users', x: 0.32, y: 0.64, label: 'Active Traffic', badge: '1,000 users' }, { id: 's', type: 'server', x: 0.70, y: 0.40, label: 'App Server', util: 10 }],
-              links: [{ from: 'u', to: 's', kind: 'request', count: 3 }, { from: 's', to: 'u', kind: 'response', count: 2 }]
+              links: [{ from: 'u', to: 's', kind: 'request', count: 1, label: '≈ 120 ms round trip' }, { from: 's', to: 'u', kind: 'response', count: 1 }]
             }
           },
           {
@@ -2473,12 +2549,12 @@
               footer: 'the average hides the slow 1%'
             },
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.32, y: 0.64, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.70, y: 0.40, label: 'App Server', util: 70 }],
+              nodes: [{ id: 'u', type: 'users', x: 0.32, y: 0.64, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.62, y: 0.30, label: 'App Server', util: 70 }],
               links: [{ from: 'u', to: 's', kind: 'slow', count: 4 }, { from: 's', to: 'u', kind: 'response', count: 3 }]
             }
           },
           {
-            short: 'Add capacity', tag: 'MECHANISM', headline: 'Add capacity, buy back latency',
+            short: 'Add capacity', tag: 'SOLUTION', headline: 'Add capacity, buy back latency',
             body: ['Double the server from 4 to 8 cores and the same 350 req/s is only 35% of its capacity. The queue drains, and both p50 and p99 fall.', 'Observed throughput did not change, because demand did not change. What changed is the headroom to absorb bursts.'],
             callout: { type: 'key-idea', title: 'KEY IDEA', text: 'To lower latency under load, lower utilization: add capacity or reduce the work per request.' },
             notes: [
@@ -3462,7 +3538,7 @@
             <button class="module-btn" data-toggle-mod="${m.id}">
               <span class="module-btn-left">
                 <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="${m.color}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="${m.color}" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round">
                   <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
                 </svg>
                 <span class="module-name">${m.num}. ${m.name}</span>
@@ -3472,9 +3548,10 @@
             <div class="module-lessons">
               ${modLessons.map(l => `
                 <button class="lesson-item ${l.id === state.lessonId ? 'active' : ''}" data-lesson="${l.id}">
-                  <svg class="file-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>
+                  ${state.completed.has(l.id)
+                    ? '<svg class="file-ico done-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.4 2.4 4.6-5"/></svg>'
+                    : '<svg class="file-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>'}
                   <span class="lesson-item-title">${l.title}</span>
-                  ${state.completed.has(l.id) ? '<span class="check-badge">✓</span>' : ''}
                 </button>
               `).join('')}
             </div>
@@ -3509,6 +3586,7 @@
 
       // Complete button state
       const btnComp = document.getElementById('btnComplete');
+      if (state.stepIdx === lesson.steps.length - 1) state.completed.add(lesson.id);
       const isDone = state.completed.has(lesson.id);
       btnComp.classList.toggle('done', isDone);
       btnComp.textContent = isDone ? '✓ Completed' : '✓ Complete';
@@ -3522,6 +3600,16 @@
         renderMetrics(step.metrics);
         learnEngine.setScene(step.scene);
       }
+
+      // Legend: only the packet kinds this scene uses
+      (function () {
+        const LEG = { request: ['request', '#F2B35E'], response: ['response', '#9ACB86'], slow: ['slow request', '#E8A33D'], queue: ['waiting in queue', '#F0924F'], hit: ['cache hit', '#A98BE0'], sync: ['sync', '#5FBFB0'], error: ['error / drop', '#E5604F'] };
+        const sc = learnEngine.scene || {};
+        const used = new Set((sc.links || []).map(l => l.kind || 'request'));
+        if ((sc.nodes || []).some(n => typeof n.util === 'number' && n.util >= 70)) used.add('queue');
+        document.getElementById('legendRow').innerHTML = Object.keys(LEG).filter(k => used.has(k)).map(k =>
+          `<span class="legend-item"><span class="legend-dot" style="background:${LEG[k][1]};"></span>${LEG[k][0]}</span>`).join('');
+      })();
 
       // Floating overlay (e.g., PERCENTILES)
       const ovEl = document.getElementById('stageOverlay');
@@ -3922,7 +4010,7 @@
     document.getElementById('btnReplay').addEventListener('click', () => learnEngine.resetPackets());
     document.getElementById('btnPause').addEventListener('click', () => {
       learnEngine.paused = !learnEngine.paused;
-      document.getElementById('btnPause').textContent = learnEngine.paused ? '▶ Play' : '⏸ Pause';
+      document.getElementById('btnPause').lastChild.textContent = learnEngine.paused ? ' Play' : ' Pause';
     });
     document.getElementById('btnComplete').addEventListener('click', () => {
       if (state.completed.has(state.lessonId)) state.completed.delete(state.lessonId);
