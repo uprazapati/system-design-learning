@@ -12,40 +12,40 @@
        DESIGN TOKENS — Warm Paper & Ink-Outlined Aesthetic (Light & Dark)
        ===================================================================== */
     :root {
-      --bg: #F3EFE6;
-      --card: #FFFFFF;
-      --card-soft: #FAF8F3;
-      --border: #E2DDD1;
-      --ink: #1F1E1A;
-      --ink-muted: #5C584F;
-      --ink-subtle: #8A8478;
-      --dot-grid: #DDD7C8;
+      --bg: #F4EBE0;
+      --card: #F8F0E6;
+      --card-soft: #F6EEE3;
+      --border: #DDD3C5;
+      --ink: #1D1B18;
+      --ink-muted: #6F6961;
+      --ink-subtle: #8B847A;
+      --dot-grid: #E6DDD0;
       --shadow-card: 0 2px 8px rgba(31, 30, 26, 0.04);
-      --shadow-ink: 0 2px 0 #1F1E1A;
-      --shadow-ink-sm: 0 1.5px 0 #1F1E1A;
+      --shadow-ink: 1.5px 2.5px 0 #1D1B18;
+      --shadow-ink-sm: 1px 2px 0 #1D1B18;
 
       /* Pastels */
-      --green-bg: #DDF3E4;
-      --green-accent: #2E8B57;
-      --amber-bg: #FDECC8;
-      --amber-accent: #D97706;
-      --red-bg: #FDE2E1;
-      --red-accent: #DC2626;
-      --blue-bg: #DCEBFA;
-      --blue-accent: #2563EB;
-      --purple-bg: #EAE4FA;
-      --purple-accent: #7C3AED;
-      --teal-bg: #D7F3EF;
-      --teal-accent: #0D9488;
-      --beige-bg: #EFE9DC;
-      --pink-bg: #FCE2EC;
+      --green-bg: #CFE3B2;
+      --green-accent: #3F8F4E;
+      --amber-bg: #FCDCBD;
+      --amber-accent: #C2670C;
+      --red-bg: #F4D2CB;
+      --red-accent: #C0392B;
+      --blue-bg: #D3E2F3;
+      --blue-accent: #2F6FB5;
+      --purple-bg: #E7DDF5;
+      --purple-accent: #6E4FC4;
+      --teal-bg: #D2EAE3;
+      --teal-accent: #1D7066;
+      --beige-bg: #EFE5D6;
+      --pink-bg: #F6D6E0;
       --pink-accent: #DB2777;
-      --orange-bg: #FDE8D7;
+      --orange-bg: #FCDCBD;
       --orange-accent: #EA580C;
 
       --radius: 14px;
       --radius-sm: 9px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
@@ -1171,6 +1171,137 @@
     .notes-table th { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--ink-subtle); }
     .notes-table td { font-family: var(--font-mono); }
     .notes-table td:first-child { font-family: inherit; font-weight: 600; color: var(--ink); }
+    /* =====================================================================
+       THEME OVERRIDES — warm paper, monospace, ink-outlined controls
+       ===================================================================== */
+    html, body { font-size: 14px; }
+    .ico { flex: none; }
+    .navbar { background: var(--bg); height: 64px; padding: 0 22px; }
+    .brand { font-size: 20px; font-weight: 800; gap: 10px; letter-spacing: -0.03em; }
+    .brand-highlight {
+      background: linear-gradient(transparent 55%, var(--green-bg) 55%);
+      border: none; border-radius: 0; padding: 0 2px;
+    }
+    .nav-tab { font-size: 14px; padding: 8px 16px; border-radius: 10px; font-weight: 600; color: var(--ink-muted); }
+    .nav-tab.active { background: var(--green-bg); color: var(--ink); border-color: var(--ink); box-shadow: var(--shadow-ink); }
+    .search-trigger { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 9px 12px; font-size: 13px; min-width: 300px; }
+    .search-lbl { display: inline-flex; align-items: center; gap: 8px; }
+    .ink-pill-btn { background: var(--card); border: 1.4px solid var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 13px; box-shadow: var(--shadow-ink-sm); }
+    .kbd-pill { background: var(--card-soft); }
+
+    .learn-grid { grid-template-columns: 300px minmax(0, 1fr) 360px; gap: 20px; padding: 18px 22px; max-width: 1760px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; box-shadow: none; }
+
+    /* sidebar as a plain tree */
+    .sidebar { background: transparent; border: none; }
+    .sidebar-header { border-bottom: none; padding: 6px 10px 10px; }
+    .sidebar-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; }
+    .sidebar-count { font-size: 12px; }
+    .module-btn { padding: 8px 8px; font-size: 14px; font-weight: 600; border-radius: 10px; }
+    .module-btn-left { gap: 8px; }
+    .module-meta { font-size: 12px; color: var(--ink-subtle); }
+    .chev { color: var(--ink-muted); transition: transform .14s; }
+    .module-group.open .chev { transform: rotate(90deg); }
+    .module-lessons { margin-left: 18px; padding-left: 10px; border-left: 1px solid var(--line, var(--border)); }
+    .lesson-item { justify-content: flex-start; gap: 8px; padding: 7px 10px; font-size: 13.5px; border-radius: 10px; border: 1.4px solid transparent; }
+    .lesson-item .file-ico { color: var(--ink-subtle); }
+    .lesson-item:hover { background: var(--card-soft); }
+    .lesson-item.active { background: var(--green-bg); border-color: var(--ink); color: var(--ink); font-weight: 700; box-shadow: var(--shadow-ink-sm); }
+    .lesson-item.active .file-ico { color: var(--ink); }
+    .sidebar-footer { border: 1px solid var(--border); border-radius: 12px; background: var(--card); margin-top: 8px; }
+    .progress-row { font-weight: 700; }
+    .progress-fill { background: var(--green-bg); }
+
+    /* lesson header + tiles */
+    .lesson-card { padding: 18px 20px; }
+    .breadcrumb { font-size: 13.5px; letter-spacing: 0; color: var(--ink-muted); }
+    .lesson-title { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .lesson-subtitle { font-size: 13.5px; color: var(--ink-muted); font-family: var(--font-mono); }
+    .meta-pill { display: inline-flex; align-items: center; gap: 6px; border: 1.4px solid var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; font-family: var(--font-mono); box-shadow: var(--shadow-ink-sm); }
+    .pill-beige { background: var(--orange-bg); }
+    .metrics-grid { gap: 10px; }
+    .metric-card { background: var(--card-soft); border: 1px solid var(--border); border-left: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; }
+    .metric-label { font-size: 10.5px; letter-spacing: 0.06em; }
+    .metric-label::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--green-accent); vertical-align: 1px; }
+    .metric-card[data-color="amber"] .metric-label::before { background: var(--amber-accent); }
+    .metric-card[data-color="red"] .metric-label::before { background: var(--red-accent); }
+    .metric-card[data-color="blue"] .metric-label::before { background: var(--blue-accent); }
+    .metric-card[data-color="purple"] .metric-label::before { background: var(--purple-accent); }
+    .metric-card[data-color="teal"] .metric-label::before { background: var(--teal-accent); }
+    .metric-value { font-size: 20px; font-weight: 800; }
+
+    /* isometric lattice stage */
+    .stage-wrap {
+      background-color: var(--card);
+      background-image:
+        repeating-linear-gradient(30deg, transparent 0 27px, var(--dot-grid) 27px 28px),
+        repeating-linear-gradient(-30deg, transparent 0 27px, var(--dot-grid) 27px 28px);
+      border: 1px solid var(--border); border-radius: 14px;
+    }
+    .stage-btn { background: var(--card); border: 1.4px solid var(--ink); border-radius: 10px; padding: 7px 13px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-ink-sm); }
+    .stage-btn.done { background: var(--green-bg); }
+    .legend-row { font-size: 12.5px; color: var(--ink-muted); }
+    .legend-dot { background: transparent; border: 2px solid var(--ink-subtle); border-radius: 50%; width: 10px; height: 10px; display: inline-block; }
+
+    /* stepper */
+    .stepper-header { font-size: 12.5px; color: var(--ink); }
+    .step-circle { width: 30px; height: 30px; border: 1.4px solid var(--ink-subtle); background: var(--card); font-size: 12.5px; }
+    .step-node::before { top: 15px; background: var(--border); }
+    .step-node.passed .step-circle { background: var(--green-bg); border-color: var(--ink); }
+    .step-node.active .step-circle { background: var(--green-bg); color: var(--ink); border-color: var(--ink); box-shadow: var(--shadow-ink-sm); transform: none; }
+    .step-label { font-size: 12px; }
+
+    /* right column */
+    .explain-card { padding: 18px 20px; }
+    .step-counter { font-size: 14px; font-weight: 700; }
+    .step-tag { font-size: 11px; letter-spacing: 0.05em; border-width: 1.4px; padding: 3px 10px; }
+    .tag-PROBLEM { background: var(--red-bg); color: #8F2A22; border-color: #B8584D; }
+    .tag-INSIGHT { background: var(--amber-bg); color: #8A4A0C; border-color: #C98A4D; }
+    .tag-MECHANISM { background: var(--blue-bg); color: #1F4F86; border-color: #6F9AC9; }
+    .tag-TRADEOFF { background: var(--purple-bg); color: #4B2F96; border-color: #9C85D6; }
+    .explain-headline { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .explain-body p { font-size: 13.5px; line-height: 1.65; color: var(--ink-muted); }
+    .callout { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .callout.key-idea { background: var(--purple-bg); border-color: #D2C5E8; }
+    .callout.watch-out { background: var(--red-bg); border-color: #E3B5AC; }
+    .callout-ico { flex: none; width: 32px; height: 32px; border: 1.4px solid var(--ink); border-radius: 8px; background: var(--card); display: inline-flex; align-items: center; justify-content: center; }
+    .callout-title { font-size: 11px; letter-spacing: 0.08em; margin-bottom: 4px; color: var(--ink-muted); }
+    .btn-back, .btn-next { border-radius: 12px; font-size: 14px; padding: 11px 16px; }
+    .btn-back { background: var(--card); border: 1.4px solid var(--ink); box-shadow: var(--shadow-ink-sm); }
+    .btn-next { background: var(--green-bg); box-shadow: var(--shadow-ink); }
+    .learn-outcomes { padding: 16px 20px; }
+    .outcome-box { border-radius: 4px; border: 1.4px solid var(--ink-subtle); background: var(--card); }
+    .outcome-item { font-size: 13px; }
+    .outcome-item.checked .outcome-box { background: var(--green-bg); border-color: var(--ink); }
+
+    /* other tabs */
+    .page-title { font-size: 30px; letter-spacing: -0.03em; }
+    .quiz-card, .cheat-card, .lab-panel { background: var(--card); }
+    .note-item { background: var(--card-soft); }
+    /* sizing pass */
+    html, body { font-size: 13px; }
+    .nav-tab { font-size: 13px; padding: 7px 14px; }
+    .brand { font-size: 18px; }
+    .search-trigger { min-width: 260px; font-size: 12.5px; }
+    .lesson-title { font-size: 30px; }
+    .lesson-subtitle { font-size: 12.5px; }
+    .breadcrumb { font-size: 12.5px; }
+    .meta-pill { font-size: 11.5px; padding: 4px 10px; }
+    .module-btn { font-size: 13px; }
+    .lesson-item { font-size: 12.5px; }
+    .sidebar-title { font-size: 16px; }
+    .metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .metric-card, .metric-card[data-color] { border-left-color: var(--border); padding: 8px 12px; min-width: 0; }
+    .metric-label { font-size: 9.5px; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .metric-value { font-size: 17px; white-space: nowrap; }
+    .explain-headline { font-size: 21px; }
+    .explain-body p { font-size: 12.5px; }
+    .step-counter { font-size: 13px; }
+    .callout { font-size: 12px; }
+    .btn-back, .btn-next { font-size: 13px; padding: 10px 14px; }
+    .outcome-item { font-size: 12px; }
+    .stage-btn { font-size: 12px; padding: 6px 12px; }
+    .step-notes { margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -1181,25 +1312,24 @@
     <div class="nav-left">
       <button class="ink-pill-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Course Menu">☰</button>
       <div class="brand" id="brandHome">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="5" cy="12" r="3" fill="var(--green-bg)"/>
-          <circle cx="19" cy="6" r="3" fill="var(--blue-bg)"/>
-          <circle cx="19" cy="18" r="3" fill="var(--amber-bg)"/>
-          <line x1="7.7" y1="10.8" x2="16.3" y2="7.2"/>
-          <line x1="7.7" y1="13.2" x2="16.3" y2="16.8"/>
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M16 11V15M8 19V15H24V18"/>
+          <rect x="9" y="2.5" width="14" height="8.5" rx="2.6" fill="#FCD4AD"/>
+          <rect x="2" y="19.5" width="12.4" height="9" rx="2.6" fill="#A9C5E8"/>
+          <rect x="18" y="19.5" width="12" height="9" rx="2.6" fill="#CBBAE6"/>
         </svg>
         <span>System <span class="brand-highlight">Design</span></span>
       </div>
       <nav class="nav-tabs" aria-label="Primary">
-        <button class="nav-tab active" data-tab="learn">📖 Learn</button>
-        <button class="nav-tab" data-tab="practice">⚙️ Practice</button>
-        <button class="nav-tab" data-tab="lab">🧪 Design Lab</button>
-        <button class="nav-tab" data-tab="cheatsheets">📋 Cheatsheets</button>
+        <button class="nav-tab active" data-tab="learn"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg> Learn</button>
+        <button class="nav-tab" data-tab="practice"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg> Practice</button>
+        <button class="nav-tab" data-tab="lab"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="1.8" fill="currentColor"/><circle cx="15" cy="12" r="1.8" fill="currentColor"/><circle cx="8" cy="17" r="1.8" fill="currentColor"/></svg> Design Lab</button>
+        <button class="nav-tab" data-tab="cheatsheets"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg> Cheatsheets</button>
       </nav>
     </div>
     <div class="nav-right">
       <button class="search-trigger" id="searchTrigger">
-        <span>🔍 <span class="search-text">Search lessons &amp; concepts...</span></span>
+        <span class="search-lbl"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg> <span class="search-text">Search lessons &amp; concepts...</span></span>
         <span class="kbd-pill">⌘K</span>
       </button>
       <span class="ink-pill-btn mono" style="cursor:default;">EN</span>
@@ -1215,7 +1345,7 @@
       <!-- LEFT SIDEBAR -->
       <aside class="card sidebar" id="courseSidebar">
         <div class="sidebar-header">
-          <div class="sidebar-title">📁 Course</div>
+          <div class="sidebar-title"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg> Course</div>
           <div class="sidebar-count">40 lessons</div>
         </div>
         <div class="sidebar-scroll" id="moduleTree"></div>
@@ -1261,12 +1391,12 @@
 
           <!-- LEGEND ROW -->
           <div class="legend-row">
-            <span class="legend-item"><span class="legend-dot" style="background:#3B82F6;"></span>request</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#22C55E;"></span>response</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#F59E0B;"></span>slow request</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#FB923C;"></span>waiting in queue</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#A855F7;"></span>cache hit</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#EF4444;"></span>error / drop</span>
+            <span class="legend-item"><span class="legend-dot" style="border-color:#3B82F6;"></span>request</span>
+            <span class="legend-item"><span class="legend-dot" style="border-color:#22C55E;"></span>response</span>
+            <span class="legend-item"><span class="legend-dot" style="border-color:#F59E0B;"></span>slow request</span>
+            <span class="legend-item"><span class="legend-dot" style="border-color:#FB923C;"></span>waiting in queue</span>
+            <span class="legend-item"><span class="legend-dot" style="border-color:#A855F7;"></span>cache hit</span>
+            <span class="legend-item"><span class="legend-dot" style="border-color:#EF4444;"></span>error / drop</span>
           </div>
 
           <!-- SANDBOX SLIDERS BAR -->
@@ -1807,7 +1937,7 @@
         // Label below node
         if (n.label) {
           ctx.save();
-          ctx.font = '700 11.5px "Inter", sans-serif';
+          ctx.font = '700 11.5px "JetBrains Mono", monospace';
           ctx.fillStyle = pal.ink;
           ctx.textAlign = 'center';
           ctx.fillText(n.label, x, y + (t === 'ring' ? 58 : 38));
@@ -2081,57 +2211,53 @@
         ],
         steps: [
           {
-            short: 'Two numbers', tag: 'INSIGHT', headline: 'Latency vs. Throughput',
-            body: ['Latency is how long ONE request takes (e.g., 45 ms). Throughput is how MANY requests the system finishes per second (e.g., 100 req/s).', 'A highway can have a 65 mph speed limit (latency) and carry 4,000 cars/hour (throughput).'],
+            short: 'Two numbers', tag: 'INSIGHT', headline: 'Two different questions',
+            body: ['Latency: how long ONE request takes, from leaving the user to the answer coming back (about 120 ms here).', 'Throughput: how many requests the system finishes per second (50 req/s here).', 'On a highway, latency is how long your drive takes and throughput is how many cars pass per hour. Extra lanes let more cars through, but on an empty road they do not get you there sooner.'],
             callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Optimizing for latency (faster individual trip) and throughput (more trips per second) often require different techniques.' },
-            changed: [{ s: '+', t: 'Baseline: 2,000 users → 100 req/s at 20% CPU' }],
+            changed: [{ s: '+', t: 'Baseline: 1,000 users → 50 req/s at 10% CPU' }, { s: '~', t: 'About 120 ms per round trip' }],
             metrics: [
-              { l: 'P50 LATENCY', v: '45 ms', c: 'green' }, { l: 'P99 LATENCY', v: '75 ms', c: 'green' },
-              { l: 'THROUGHPUT', v: '100 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '20%', c: 'green' }
+              { l: 'P50 LATENCY', v: '120 ms', c: 'green' }, { l: 'P99 LATENCY', v: '180 ms', c: 'green' },
+              { l: 'THROUGHPUT', v: '50 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '10%', c: 'green' }
             ],
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Active Traffic', badge: '2,000 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server', util: 20 }],
+              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Active Traffic', badge: '1,000 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server', util: 10 }],
               links: [{ from: 'u', to: 's', kind: 'request', count: 3 }, { from: 's', to: 'u', kind: 'response', count: 2 }]
             }
           },
           {
-            short: 'Busier', tag: 'MECHANISM', headline: 'Traffic rises, queues stay small',
-            body: ['At 5,000 users (250 req/s), the server hits 50% CPU. Requests still flow smoothly because arriving requests rarely collide with another request being processed.'],
-            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Below ~60% utilization, latency remains nearly flat even as throughput doubles.' },
-            changed: [{ s: '~', t: 'Throughput increased to 250 req/s' }, { s: '~', t: 'Utilization rose to 50%' }],
+            short: 'Busier', tag: 'PROBLEM', headline: 'More users, same server',
+            body: ['Traffic grows 7× to 7,000 users (350 req/s). The server keeps up, but it is now 70% busy: 350 of the roughly 500 req/s it can handle.', 'Requests now sometimes wait their turn in a short queue. Waiting is latency too.'],
+            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Utilization is the share of time the server is busy. At 70%, a new request often finds it already working.' },
+            notes: [
+              { title: `⏱️ Why latency rises even at 70% busy`, html: `<p>A server does not need to be 100% busy for requests to wait. Two things form queues early:</p>
+<ul>
+  <li><strong>Micro-bursts:</strong> 350 req/s is an average. Arrivals are random, so several can land in the same millisecond. If every core is busy, the extra ones wait.</li>
+  <li><strong>Uneven work:</strong> a slow request holds a core, and fast requests behind it get stuck.</li>
+</ul>
+<p>Headroom absorbs both. Going from 70% to 35% busy (see Add capacity) drops p50 from 160 ms to 120 ms and p99 from 600 ms to 190 ms.</p>
+<div class="callout key-idea"><div class="callout-title">💡 KEY IDEA</div>Teams keep servers well below 100% on purpose. The spare capacity keeps queues, and tail latency, small.</div>` }
+            ],
+            changed: [{ s: '~', t: 'Users 1,000 → 7,000' }, { s: '~', t: 'Throughput 50 → 350 req/s' }, { s: '+', t: 'A short queue forms' }],
             metrics: [
-              { l: 'P50 LATENCY', v: '65 ms', c: 'green' }, { l: 'P99 LATENCY', v: '140 ms', c: 'green' },
-              { l: 'THROUGHPUT', v: '250 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '50%', c: 'green' }
+              { l: 'P50 LATENCY', v: '160 ms', c: 'amber' }, { l: 'P99 LATENCY', v: '600 ms', c: 'amber' },
+              { l: 'THROUGHPUT', v: '350 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '70%', c: 'amber' }
             ],
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Active Traffic', badge: '5,000 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server', util: 50 }],
+              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server', util: 70 }],
               links: [{ from: 'u', to: 's', kind: 'request', count: 4 }, { from: 's', to: 'u', kind: 'response', count: 3 }]
             }
           },
           {
             short: 'Hockey stick', tag: 'PROBLEM', headline: 'Above 70%, latency explodes nonlinearly',
-            body: ['Random bursts of arrivals mean requests start waiting in a queue. By queueing theory, wait time scales with ρ / (1 - ρ): at 90% CPU, queues are 9× longer than at 50%!'],
-            callout: { type: 'watch-out', title: 'WATCH OUT', text: 'Never size production servers for 95% CPU. Auto-scale around 60–70% to stay ahead of the hockey-stick knee.' },
-            notes: [
-              { title: `⏱️ Why latency rises even at 70% utilization`, html: `<p><em>Numbers are from the screenshot version of this lesson and may differ from the figures in this step.</em></p>
-<p>A server does not need to be 100% busy for requests to wait. Two things form queues early:</p>
-            <ul>
-              <li><strong>Micro-bursts:</strong> 350 req/s is an average. Arrivals are random, so several can land in the same millisecond. If all cores are busy, the extra ones wait.</li>
-              <li><strong>Uneven work:</strong> a slow request holds a core, and fast requests behind it get stuck.</li>
-            </ul>
-            <p>Headroom absorbs both. In the example, going from 70% to 35% utilization dropped p50 from 160 ms to 120 ms and p99 from 600 ms to 190 ms.</p>
-            <div class="callout key-idea">
-              <div class="callout-title">💡 KEY IDEA</div>
-              Teams keep servers well below 100% utilization on purpose. The spare capacity is what keeps queues, and tail latency, small.
-            </div>` }
-            ],
-            changed: [{ s: '↘', t: 'Queueing delay pushes p99 to 1,450 ms' }, { s: '~', t: 'Waiting dots pile up outside the server' }],
+            body: ['Traffic grows by another third (9,600 users) and the server is 96% busy. Throughput only rises to 480 req/s, just under its 500 req/s ceiling, but the queue explodes and p99 goes from 600 ms to 4.2 s.', 'Arrivals are not evenly spaced. With 30% spare capacity a burst clears quickly. With 4% spare, each burst piles up behind requests that are already waiting.'],
+            callout: { type: 'watch-out', title: 'WATCH OUT', text: 'Latency grows slowly, then suddenly. Plan to run at 60–70% busy at peak and keep the rest as headroom.' },
+            changed: [{ s: '~', t: 'Users 7,000 → 9,600' }, { s: '~', t: 'Utilization 70% → 96%' }, { s: '~', t: 'p99 latency 600 ms → 4.2 s' }, { s: '~', t: 'Throughput 350 → 480 req/s' }],
             metrics: [
-              { l: 'P50 LATENCY', v: '320 ms', c: 'amber' }, { l: 'P99 LATENCY', v: '1,450 ms', c: 'red' },
-              { l: 'THROUGHPUT', v: '460 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '92%', c: 'red' }
+              { l: 'P50 LATENCY', v: '900 ms', c: 'red' }, { l: 'P99 LATENCY', v: '4,200 ms', c: 'red' },
+              { l: 'THROUGHPUT', v: '480 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '96%', c: 'red' }
             ],
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Traffic Spike', badge: '9,200 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server', util: 92 }],
+              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Traffic Spike', badge: '9,600 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server', util: 96 }],
               links: [{ from: 'u', to: 's', kind: 'slow', count: 6 }, { from: 's', to: 'u', kind: 'error', count: 2 }]
             }
           },
@@ -2141,7 +2267,7 @@
             callout: { type: 'watch-out', title: 'WATCH OUT', text: 'Tail latency amplifies! If a page makes 30 backend calls, the chance at least one hits the slow 1% is 1 - 0.99³⁰ ≈ 26% of all page loads.' },
             changed: [
               { s: '~', t: 'Average is 180 ms, but p99 is 600 ms (3.3× slower)' },
-              { s: '+', t: 'Queue dots appear as utilization reaches 70%' }
+              { s: '~', t: 'Back to 7,000 users: p99 4.2 s → 600 ms' }
             ],
             metrics: [
               { l: 'P50 LATENCY', v: '160 ms', c: 'green' }, { l: 'P99 LATENCY', v: '600 ms', c: 'amber' },
@@ -2162,94 +2288,89 @@
             }
           },
           {
-            short: 'Add capacity', tag: 'MECHANISM', headline: 'Adding a second server crushes the queue',
-            body: ['Putting a Load Balancer in front of 2 App Servers splits the 350 req/s in half. Each server drops to 35% CPU, queues vanish, and p99 plummets from 600 ms to 95 ms.'],
-            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Horizontal scaling reduces utilization per node, which dramatically improves tail latency.' },
+            short: 'Add capacity', tag: 'MECHANISM', headline: 'Add capacity, buy back latency',
+            body: ['Double the server from 4 to 8 cores and the same 350 req/s is only 35% of its capacity. The queue drains, and both p50 and p99 fall.', 'Observed throughput did not change, because demand did not change. What changed is the headroom to absorb bursts.'],
+            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'To lower latency under load, lower utilization: add capacity or reduce the work per request.' },
             notes: [
-              { title: `🚦 Why adding capacity doesn't raise throughput`, html: `<p><em>Numbers are from the screenshot version of this lesson and may differ from the figures in this step.</em></p>
-<p>Same demand before and after: <strong>7,000 users = 350 req/s</strong>. The 4-core server was at 70% utilization, so it was already finishing all 350 req/s. It cannot finish more requests than users send.</p>
-            <h4>Two meanings of "throughput"</h4>
-            <ul>
-              <li><strong>Observed throughput:</strong> requests completed right now. This is what the dashboard counter shows. It stays at 350 req/s.</li>
-              <li><strong>Maximum throughput (capacity):</strong> the most the server could finish per second at 100% load. Doubling the cores doubled this.</li>
-            </ul>
-            <table class="notes-table">
-              <thead><tr><th>Metric</th><th>4 cores</th><th>8 cores</th></tr></thead>
-              <tbody>
-                <tr><td>Incoming demand (req/s)</td><td>350</td><td>350</td></tr>
-                <tr><td>Observed throughput (req/s)</td><td>350</td><td>350</td></tr>
-                <tr><td>Utilization (%)</td><td>70</td><td>35</td></tr>
-                <tr><td>Max throughput (req/s) = 350 ÷ utilization</td><td>500</td><td>1,000</td></tr>
-                <tr><td>p50 latency (ms)</td><td>160</td><td>120</td></tr>
-                <tr><td>p99 latency (ms)</td><td>600</td><td>190</td></tr>
-              </tbody>
-            </table>
-            <p><strong>Analogy:</strong> a highway going from 4 to 8 lanes lets more cars pass per hour. If only 350 cars enter, only 350 exit, but there is less congestion.</p>
-            <div class="callout key-idea">
-              <div class="callout-title">💡 KEY IDEA</div>
-              Extra capacity buys <strong>lower latency and headroom</strong>. Observed throughput only rises when demand is higher than what the old server could handle.
-            </div>` },
-              { title: `🔥 What happens at 600 req/s on the 4-core server`, html: `<p><em>Numbers are from the screenshot version of this lesson and may differ from the figures in this step.</em></p>
-<p>The 4-core ceiling is about 500 req/s, so 600 req/s is overload. Utilization is stuck at 100%.</p>
-            <ul>
-              <li><strong>Throughput caps at 500 req/s</strong> or even drops, because juggling too many requests costs extra CPU (context switching, memory pressure).</li>
-              <li><strong>Queue grows forever:</strong> 600 arrive, 500 leave, so 100 more requests pile up every second. It never drains.</li>
-              <li><strong>Latency climbs</strong> without limit as each new request waits behind a longer line.</li>
-              <li><strong>Failures:</strong> once the queue buffer is full, the server returns errors (e.g. HTTP 503) or runs out of memory. Timeouts plus automatic client retries push traffic even above 600 req/s.</li>
-            </ul>
-            <div class="callout key-idea">
-              <div class="callout-title">💡 KEY IDEA</div>
-              This is the case where more capacity <strong>does</strong> raise observed throughput. With 8 cores (1,000 req/s ceiling), throughput goes from 500 to 600 req/s, the queue drains, and utilization settles at 60%.
-            </div>` }
+              { title: `🚦 Why adding capacity doesn't raise throughput`, html: `<p>Demand is the same before and after: <strong>7,000 users = 350 req/s</strong>. The 4-core server was at 70%, so it was already finishing all 350 req/s. It cannot finish more requests than users send.</p>
+<h4>Two meanings of "throughput"</h4>
+<ul>
+  <li><strong>Observed throughput:</strong> requests completed right now. This is the live counter. It stays at 350 req/s.</li>
+  <li><strong>Maximum throughput (capacity):</strong> the most the server could finish per second at 100% load. Doubling the cores doubled this.</li>
+</ul>
+<table class="notes-table">
+  <thead><tr><th>Metric</th><th>4 cores</th><th>8 cores</th></tr></thead>
+  <tbody>
+    <tr><td>Incoming demand (req/s)</td><td>350</td><td>350</td></tr>
+    <tr><td>Observed throughput (req/s)</td><td>350</td><td>350</td></tr>
+    <tr><td>Utilization (%)</td><td>70</td><td>35</td></tr>
+    <tr><td>Max throughput (req/s) = 350 ÷ utilization</td><td>500</td><td>1,000</td></tr>
+    <tr><td>p50 latency (ms)</td><td>160</td><td>120</td></tr>
+    <tr><td>p99 latency (ms)</td><td>600</td><td>190</td></tr>
+  </tbody>
+</table>
+<p><strong>Analogy:</strong> a highway going from 4 to 8 lanes lets more cars pass per hour. If only 350 cars enter, only 350 exit, but there is less congestion.</p>
+<div class="callout key-idea"><div class="callout-title">💡 KEY IDEA</div>Extra capacity buys <strong>lower latency and headroom</strong>. Observed throughput only rises when demand is higher than what the old server could handle.</div>` },
+              { title: `🔥 What happens at 600 req/s on the 4-core server`, html: `<p>The 4-core ceiling is about 500 req/s, so 600 req/s is overload. Utilization is stuck at 100%.</p>
+<ul>
+  <li><strong>Throughput caps at 500 req/s</strong> or even drops, because juggling too many requests costs extra CPU (context switching, memory pressure).</li>
+  <li><strong>The queue grows forever:</strong> 600 arrive, 500 leave, so 100 more requests pile up every second.</li>
+  <li><strong>Latency climbs</strong> without limit as each new request waits behind a longer line.</li>
+  <li><strong>Failures:</strong> once the queue buffer is full, the server returns errors (e.g. HTTP 503) or runs out of memory. Timeouts plus automatic client retries push traffic even above 600 req/s.</li>
+</ul>
+<div class="callout key-idea"><div class="callout-title">💡 KEY IDEA</div>This is where more capacity <strong>does</strong> raise observed throughput. With 8 cores (1,000 req/s ceiling), throughput goes from 500 to 600 req/s, the queue drains, and utilization settles at 60%.</div>` }
             ],
-            changed: [{ s: '+', t: 'Added Load Balancer + App Server 2' }, { s: '↘', t: 'p99 dropped from 600 ms to 95 ms' }],
+            changed: [{ s: '~', t: 'Server 4 → 8 cores' }, { s: '~', t: 'Utilization 70% → 35%' }, { s: '↘', t: 'Queue gone' }, { s: '↘', t: 'p99 latency 600 → 190 ms' }],
             metrics: [
-              { l: 'P50 LATENCY', v: '52 ms', c: 'green' }, { l: 'P99 LATENCY', v: '95 ms', c: 'green' },
+              { l: 'P50 LATENCY', v: '120 ms', c: 'green' }, { l: 'P99 LATENCY', v: '190 ms', c: 'green' },
               { l: 'THROUGHPUT', v: '350 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '35%', c: 'green' }
             ],
-            scene: SCENES.lbCluster('7,000 users', 35, 35)
-          },
-          {
-            short: 'Distance', tag: 'TRADEOFF', headline: 'More servers can’t beat the speed of light',
-            body: ['Even with 0% CPU utilization, a user in Sydney talking to a server in Europe still pays ~260 ms of network RTT. Compute capacity fixes queueing, not geography.'],
-            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Separate network latency (geography) from service time (compute) and queue wait (saturation).' },
-            changed: [{ s: '~', t: 'Geo RTT adds 260 ms floor regardless of server count' }],
-            metrics: [
-              { l: 'P50 LATENCY', v: '310 ms', c: 'amber' }, { l: 'P99 LATENCY', v: '380 ms', c: 'amber' },
-              { l: 'GEO RTT', v: '260 ms', c: 'blue' }, { l: 'UTILIZATION', v: '25%', c: 'green' }
-            ],
             scene: {
-              nodes: [{ id: 'u', type: 'users', x: 0.18, y: 0.60, label: 'Sydney', badge: '16,000 km' }, { id: 's', type: 'server', x: 0.82, y: 0.60, label: 'eu-west-1', util: 25 }],
-              links: [{ from: 'u', to: 's', kind: 'slow', dashed: true, curve: 1.5, label: '260 ms RTT', count: 3 }]
+              nodes: [{ id: 'u', type: 'users', x: 0.26, y: 0.52, label: 'Active Traffic', badge: '7,000 users' }, { id: 's', type: 'server', x: 0.72, y: 0.52, label: 'App Server (8 cores)', util: 35 }],
+              links: [{ from: 'u', to: 's', kind: 'request', count: 3 }, { from: 's', to: 'u', kind: 'response', count: 3 }]
             }
           },
           {
-            short: 'In flight', tag: 'INSIGHT', headline: 'Little’s Law: L = λ × W',
-            body: ['The average number of requests in flight (L) equals arrival rate (λ) times average latency (W). At 350 req/s and 0.16 s latency, 56 requests are concurrently in flight.'],
-            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'If latency doubles during a DB slowdown, in-flight requests double too — exhausting thread pools and memory.' },
-            changed: [{ s: '+', t: 'In-flight concurrency = 350 req/s × 0.16 s = 56' }],
+            short: 'Distance', tag: 'INSIGHT', headline: 'Distance is latency too',
+            body: ['Move the server across an ocean. Nothing on the server got slower, yet every round trip takes longer.', 'Light in fiber covers about 200 km per millisecond. New York to London is about 5,600 km: at least 56 ms per round trip, closer to 75 ms in practice.'],
+            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'No server upgrade beats physics. To cut this latency, move data closer to users with caches, CDNs and regions.' },
+            changed: [{ s: '~', t: 'Server moved: New York → London' }, { s: '+', t: 'About 75 ms per round trip' }, { s: '~', t: 'p50 latency 120 → 195 ms' }],
             metrics: [
-              { l: 'ARRIVAL (λ)', v: '350 req/s', c: 'blue' }, { l: 'AVG TIME (W)', v: '160 ms', c: 'green' },
-              { l: 'IN FLIGHT (L)', v: '56 reqs', c: 'purple' }, { l: 'UTILIZATION', v: '70%', c: 'amber' }
+              { l: 'P50 LATENCY', v: '195 ms', c: 'amber' }, { l: 'P99 LATENCY', v: '265 ms', c: 'amber' },
+              { l: 'NETWORK RTT', v: '75 ms', c: 'blue' }, { l: 'UTILIZATION', v: '35%', c: 'green' }
             ],
-            scene: SCENES.simpleFlow('56 in flight', 70, 'request')
+            scene: {
+              nodes: [{ id: 'u', type: 'users', x: 0.18, y: 0.60, label: 'New York', badge: '5,600 km' }, { id: 's', type: 'server', x: 0.82, y: 0.60, label: 'London', util: 35 }],
+              links: [{ from: 'u', to: 's', kind: 'slow', dashed: true, curve: 1.5, label: '≈ 75 ms RTT', count: 3 }]
+            }
           },
           {
-            short: 'Fan-out', tag: 'PROBLEM', headline: 'Fan-out multiplies tail latency',
-            body: ['When an API Gateway calls 5 downstream microservices in parallel, the user waits for the SLOWEST of the 5. Even if each service has a 99% SLA, the combined p99 degrades fast.'],
-            callout: { type: 'watch-out', title: 'WATCH OUT', text: 'Hedged requests (sending a backup request if the first is slow) and strict timeouts tame fan-out tail latency.' },
-            changed: [{ s: '↘', t: 'Waiting for slowest of 5 services raises p99' }],
+            short: 'In flight', tag: 'INSIGHT', headline: 'Little’s Law: how much is in flight',
+            body: ['A simple rule ties the numbers together: requests in flight = throughput × latency (L = λ × W). At 350 req/s and 0.12 s each, about 42 requests are being worked on at any moment.', 'Each in-flight request holds a thread, a connection or some memory. If latency rises to 1 s at the same throughput, 350 are in flight and pools sized for 50 run dry.'],
+            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Use it to size thread pools, connection pools and worker counts, and to see why slow dependencies exhaust them.' },
+            changed: [{ s: '+', t: 'In flight ≈ 42 requests (350 req/s × 0.12 s)' }],
             metrics: [
-              { l: 'FAN-OUT', v: '5 services', c: 'purple' }, { l: 'FASTEST', v: '40 ms', c: 'green' },
-              { l: 'SLOWEST', v: '420 ms', c: 'red' }, { l: 'COMBINED P99', v: '420 ms', c: 'red' }
+              { l: 'ARRIVAL (λ)', v: '350 req/s', c: 'blue' }, { l: 'AVG TIME (W)', v: '120 ms', c: 'green' },
+              { l: 'IN FLIGHT (L)', v: '42 reqs', c: 'purple' }, { l: 'UTILIZATION', v: '35%', c: 'green' }
+            ],
+            scene: SCENES.simpleFlow('42 in flight', 35, 'request')
+          },
+          {
+            short: 'Fan-out', tag: 'PROBLEM', headline: 'One request, many servers',
+            body: ['A search page asks 100 index servers in parallel and must wait for the slowest. Each is fast 99% of the time, but with 100 of them a page usually hits at least one slow server.', '1 − 0.99¹⁰⁰ ≈ 63% of searches wait on someone’s p99. A rare tail on one server becomes the common case for the whole page.'],
+            callout: { type: 'watch-out', title: 'WATCH OUT', text: 'Fix the tail with hedged requests: if a server has not answered by its p95, send the same request to a replica and take whichever answers first.' },
+            changed: [{ s: '+', t: '100 index servers (3 shown)' }, { s: '~', t: 'Page waits for the slowest' }, { s: '~', t: 'One server’s p99 becomes the typical page time' }],
+            metrics: [
+              { l: 'P50 LATENCY', v: '380 ms', c: 'amber' }, { l: 'P99 LATENCY', v: '900 ms', c: 'red' },
+              { l: 'THROUGHPUT', v: '350 req/s', c: 'blue' }, { l: 'UTILIZATION', v: '40%', c: 'green' }
             ],
             scene: {
               nodes: [
-                { id: 'u', type: 'users', x: 0.16, y: 0.52, label: 'Client', badge: '1 req' },
-                { id: 'gw', type: 'lb', x: 0.44, y: 0.52, label: 'Gateway' },
-                { id: 's1', type: 'service', x: 0.78, y: 0.24, label: 'Auth (40ms)' },
-                { id: 's2', type: 'service', x: 0.78, y: 0.52, label: 'Feed (420ms)' },
-                { id: 's3', type: 'service', x: 0.78, y: 0.80, label: 'Ads (65ms)' }
+                { id: 'u', type: 'users', x: 0.16, y: 0.52, label: 'Client', badge: '1 search' },
+                { id: 'gw', type: 'lb', x: 0.44, y: 0.52, label: 'Search' },
+                { id: 's1', type: 'service', x: 0.78, y: 0.24, label: 'Index A (fast)' },
+                { id: 's2', type: 'service', x: 0.78, y: 0.52, label: 'Index B (slow)' },
+                { id: 's3', type: 'service', x: 0.78, y: 0.80, label: 'Index C (fast)' }
               ],
               links: [
                 { from: 'u', to: 'gw', kind: 'request', count: 2 },
@@ -2260,39 +2381,35 @@
             }
           },
           {
-            short: 'Batching', tag: 'TRADEOFF', headline: 'Batching trades latency for throughput',
-            body: ['Instead of writing 1 row per network call, batching 50 events into 1 call amortizes network and disk overhead — boosting throughput 10× at the cost of a small 20 ms wait.'],
-            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Kafka, analytics pipelines, and write-ahead logs rely on batching to achieve millions of writes/sec.' },
+            short: 'Batching', tag: 'TRADEOFF', headline: 'Batching: more throughput, a bit more latency',
+            body: ['Writing analytics events one row at a time, the database manages about 2,000 inserts per second, because most of the cost is per-statement overhead.', 'Collect events for up to 50 ms and write 100 rows in one statement. Throughput rises 25×, and each event waits up to 50 ms longer.'],
+            callout: { type: 'key-idea', title: 'KEY IDEA', text: 'Batching trades latency for throughput. Great for logs, analytics and bulk imports; wrong for a user waiting on a click.' },
             notes: [
-              { title: `📦 Why batching gives 25x throughput (not 100x)`, html: `<p><em>Numbers are from the screenshot version of this lesson and may differ from the figures in this step.</em></p>
-<p>Every INSERT pays a <strong>fixed cost</strong> (network round-trip, SQL parse and plan, locks, commit to disk) plus a small <strong>per-row cost</strong>. With 1 row per INSERT, most of the time goes to the fixed cost.</p>
-            <table class="notes-table">
-              <thead><tr><th>Mode</th><th>Statements/s</th><th>Rows/statement</th><th>Rows/s</th></tr></thead>
-              <tbody>
-                <tr><td>Unbatched</td><td>2,000</td><td>1</td><td>2,000</td></tr>
-                <tr><td>Batched</td><td>500</td><td>100</td><td>50,000</td></tr>
-              </tbody>
-            </table>
-            <p>A 100-row statement takes about 4x longer than a 1-row statement, so statements/s falls from 2,000 to 500. But it carries 100x the rows: 100 ÷ 4 = <strong>25x</strong>.</p>
-            <h4>Where does 500 statements/s come from?</h4>
-            <p>It is a measured cost, not derived from the 50,000. The lesson gives 50,000 rows/s as a benchmark. Rows/s = statements/s × rows per statement, so 500 × 100 = 50,000 (not the other way around).</p>
-            <p>An illustrative cost model that gives these numbers (made-up figures, the lesson does not state them):</p>
-            <ul>
-              <li>Fixed overhead 0.485 ms + per-row 0.015 ms</li>
-              <li>1 row: 0.485 + 1 × 0.015 = 0.5 ms, so 2,000 statements/s</li>
-              <li>100 rows: 0.485 + 100 × 0.015 ≈ 2 ms, so 500 statements/s</li>
-            </ul>
-            <div class="callout watch-out">
-              <div class="callout-title">⚠️ TRADE-OFF</div>
-              To fill a batch of 100, the writer holds events for up to 50 ms. Fine for analytics, logs and bulk imports. Bad for a user waiting on a button click.
-            </div>` }
+              { title: `📦 Why batching gives 25x throughput (not 100x)`, html: `<p>Every INSERT pays a <strong>fixed cost</strong> (network round-trip, SQL parse and plan, locks, commit to disk) plus a small <strong>per-row cost</strong>. With 1 row per INSERT, most of the time goes to the fixed cost.</p>
+<table class="notes-table">
+  <thead><tr><th>Mode</th><th>Statements/s</th><th>Rows/statement</th><th>Rows/s</th></tr></thead>
+  <tbody>
+    <tr><td>Unbatched</td><td>2,000</td><td>1</td><td>2,000</td></tr>
+    <tr><td>Batched</td><td>500</td><td>100</td><td>50,000</td></tr>
+  </tbody>
+</table>
+<p>A 100-row statement takes about 4x longer than a 1-row statement, so statements/s falls from 2,000 to 500. But it carries 100x the rows: 100 ÷ 4 = <strong>25x</strong>.</p>
+<h4>Where does 500 statements/s come from?</h4>
+<p>It is a measured statement rate, not something derived from the 50,000. Rows/s = statements/s × rows per statement, so 500 × 100 = 50,000 (not the other way around).</p>
+<p>An illustrative cost model that gives these numbers (made-up figures):</p>
+<ul>
+  <li>Fixed overhead 0.485 ms + per-row 0.015 ms</li>
+  <li>1 row: 0.485 + 1 × 0.015 = 0.5 ms, so 2,000 statements/s</li>
+  <li>100 rows: 0.485 + 100 × 0.015 ≈ 2 ms, so 500 statements/s</li>
+</ul>
+<div class="callout watch-out"><div class="callout-title">⚠️ TRADE-OFF</div>To fill a batch of 100, the writer holds events for up to 50 ms. Fine for analytics, logs and bulk imports. Bad for a user waiting on a button click.</div>` }
             ],
-            changed: [{ s: '+', t: 'Throughput jumped 6× via 50-item batches' }, { s: '~', t: 'Added +20 ms batching window' }],
+            changed: [{ s: '+', t: 'Events batched: 100 rows / 50 ms' }, { s: '~', t: '2,000 → 50,000 rows/s' }, { s: '~', t: 'Each event waits ≤ 50 ms' }],
             metrics: [
-              { l: 'BATCH SIZE', v: '50 events', c: 'purple' }, { l: 'THROUGHPUT', v: '2,100 req/s', c: 'green' },
-              { l: 'P50 LATENCY', v: '70 ms', c: 'blue' }, { l: 'UTILIZATION', v: '42%', c: 'green' }
+              { l: 'BATCH SIZE', v: '100 rows', c: 'purple' }, { l: 'THROUGHPUT', v: '50,000 rows/s', c: 'green' },
+              { l: 'P50 LATENCY', v: '140 ms', c: 'blue' }, { l: 'UTILIZATION', v: '35%', c: 'green' }
             ],
-            scene: SCENES.queueFlow('Batched', 42)
+            scene: SCENES.queueFlow('Batched', 35)
           },
           {
             short: 'Recap', tag: 'SANDBOX', headline: 'Live M/M/c Queueing Sandbox',
@@ -3153,16 +3270,18 @@
           <div class="module-group ${isOpen ? 'open' : ''}" data-mod="${m.id}">
             <button class="module-btn" data-toggle-mod="${m.id}">
               <span class="module-btn-left">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="${m.color}" stroke="var(--ink)" stroke-width="1.8">
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="${m.color}" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round">
                   <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
                 </svg>
                 <span class="module-name">${m.num}. ${m.name}</span>
               </span>
-              <span class="module-meta">${doneCount}/${modLessons.length} ${isOpen ? '▾' : '▸'}</span>
+              <span class="module-meta">${doneCount}/${modLessons.length}</span>
             </button>
             <div class="module-lessons">
               ${modLessons.map(l => `
                 <button class="lesson-item ${l.id === state.lessonId ? 'active' : ''}" data-lesson="${l.id}">
+                  <svg class="file-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>
                   <span class="lesson-item-title">${l.title}</span>
                   ${state.completed.has(l.id) ? '<span class="check-badge">✓</span>' : ''}
                 </button>
@@ -3192,9 +3311,9 @@
 
       const lvlClass = lesson.level === 'Beginner' ? 'pill-green' : (lesson.level === 'Intermediate' ? 'pill-amber' : 'pill-purple');
       document.getElementById('lessonMetaPills').innerHTML = `
-        <span class="meta-pill pill-beige">⏱ ${lesson.time}</span>
-        <span class="meta-pill ${lvlClass}">${lesson.level}</span>
-        <span class="meta-pill pill-purple">${lesson.steps.length} steps</span>
+        <span class="meta-pill pill-beige"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> ${lesson.time}</span>
+        <span class="meta-pill ${lvlClass}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19v-4M10 19v-8M15 19V8M20 19V5"/></svg> ${lesson.level}</span>
+        <span class="meta-pill pill-purple"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17" r="1" fill="currentColor"/></svg> ${lesson.steps.length} steps</span>
       `;
 
       // Complete button state
@@ -3251,8 +3370,8 @@
       const coEl = document.getElementById('explainCallout');
       coEl.className = `callout ${step.callout.type}`;
       coEl.innerHTML = `
-        <div class="callout-title">${step.callout.type === 'watch-out' ? '⚠️ ' : '💡 '}${step.callout.title}</div>
-        <div>${step.callout.text}</div>
+        <span class="callout-ico">${step.callout.type === 'watch-out' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.1"/></svg>' : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l1.8 4.6L18.5 10l-4.7 1.4L12 16l-1.8-4.6L5.5 10l4.7-1.4z"/><path d="M18 16l.7 1.8 1.8.7-1.8.7L18 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>'}</span>
+        <div><div class="callout-title">${step.callout.title}</div><div>${step.callout.text}</div></div>
       `;
 
       document.getElementById('changedList').innerHTML = step.changed.map(c => {
