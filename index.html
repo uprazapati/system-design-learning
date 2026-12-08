@@ -1302,6 +1302,30 @@
     .outcome-item { font-size: 12px; }
     .stage-btn { font-size: 12px; padding: 6px 12px; }
     .step-notes { margin-bottom: 14px; }
+    /* responsive layout (placed last so it wins over the theme overrides above) */
+    .metrics-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+    .metric-label { white-space: normal; }
+    @media (max-width: 1500px) {
+      .learn-grid { grid-template-columns: 270px minmax(0, 1fr) 330px; gap: 16px; padding: 16px; }
+    }
+    @media (max-width: 1200px) {
+      .learn-grid { grid-template-columns: 250px minmax(0, 1fr); }
+      .right-col { grid-column: 1 / -1; position: static; display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+      .search-trigger { min-width: auto; }
+      .search-trigger span.search-text { display: none; }
+      .nav-left { gap: 12px; }
+      .nav-tab { padding: 7px 10px; }
+    }
+    @media (max-width: 860px) {
+      .navbar { padding: 0 12px; }
+      .nav-tab { padding: 7px 10px; }
+      .learn-grid { grid-template-columns: 1fr; padding: 10px; }
+      .sidebar { position: fixed; top: 64px; left: 0; bottom: 0; width: 290px; z-index: 60; transform: translateX(-105%); transition: transform 0.2s ease; border-radius: 0; max-height: none; background: var(--bg); border-right: 1px solid var(--border); }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .right-col { grid-template-columns: 1fr; }
+      .search-trigger { min-width: auto; }
+      .search-trigger span.search-text { display: none; }
+    }
   </style>
 </head>
 <body>
