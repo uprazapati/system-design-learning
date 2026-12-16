@@ -3,6 +3,20 @@
   var NOTES = {
     'latency-throughput': {
       2: [
+        { t: '📏 How utilization is measured and how capacity is found', h: `
+<p><strong>Measuring it:</strong> the operating system counts how long each CPU core was working versus idle. A monitoring agent (CloudWatch, Prometheus, Datadog) reads those counters every few seconds and reports <strong>busy time ÷ total time</strong>, averaged over the cores. In containers it is CPU used ÷ the CPU limit. The same idea applies to thread pools (busy threads ÷ total threads) and connection pools. Whichever resource hits 100% first is the real bottleneck.</p>
+<h4>How it relates to requests per second</h4>
+<p>utilization = requests per second × CPU time per request ÷ number of cores</p>
+<p>Example (the CPU time per request is derived, not given by the lesson): at 350 req/s and 70% busy on 4 cores, CPU time per request = 0.70 × 4 ÷ 350 = 8 ms. Capacity = 4 cores ÷ 8 ms = 500 req/s, which is the same as 350 ÷ 0.70.</p>
+<h4>How to find what a server can really handle</h4>
+<p>The estimate above assumes the server scales in a straight line. Near full load, locks, garbage collection and a slower database make the real limit lower. So teams measure it with a load test:</p>
+<ul>
+  <li>Send traffic to one server, or a copy of production, with a tool like k6, Gatling, JMeter or wrk.</li>
+  <li>Raise the rate step by step and watch p99 latency, error rate and CPU.</li>
+  <li>Capacity is the highest rate where p99 and errors still meet your target. That is just before the hockey stick takes off, usually at 60% to 70% CPU.</li>
+</ul>
+<p>In production, send a larger share of live traffic to one instance (a canary) and watch how it copes. Set autoscaling to add servers when CPU passes about 60%.</p>
+<div class="my-note-key"><strong>Key idea:</strong> utilization is measured from the machine, capacity is found by testing, and the safe working level is well below the capacity.</div>` },
         { t: '⏱️ Why latency rises even at 70% busy', h: `
 <p>A server does not need to be 100% busy for requests to wait. Two things form queues early:</p>
 <ul>
