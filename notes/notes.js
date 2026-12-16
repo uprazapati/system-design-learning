@@ -3,28 +3,21 @@
   var NOTES = {
     'latency-throughput': {
       2: [
-        { t: '📏 How utilization is measured and how capacity is found', h: `
-<p><strong>Measuring it:</strong> the operating system counts how long each CPU core was working versus idle. A monitoring agent (CloudWatch, Prometheus, Datadog) reads those counters every few seconds and reports <strong>busy time ÷ total time</strong>, averaged over the cores. In containers it is CPU used ÷ the CPU limit. The same idea applies to thread pools (busy threads ÷ total threads) and connection pools. Whichever resource hits 100% first is the real bottleneck.</p>
-<h4>How it relates to requests per second</h4>
-<p>utilization = requests per second × CPU time per request ÷ number of cores</p>
-<p>Example (the CPU time per request is derived, not given by the lesson): at 350 req/s and 70% busy on 4 cores, CPU time per request = 0.70 × 4 ÷ 350 = 8 ms. Capacity = 4 cores ÷ 8 ms = 500 req/s, which is the same as 350 ÷ 0.70.</p>
-<h4>How to find what a server can really handle</h4>
-<p>The estimate above assumes the server scales in a straight line. Near full load, locks, garbage collection and a slower database make the real limit lower. So teams measure it with a load test:</p>
+        { t: '📏 What "70% busy" means and how a server\'s limit is found', h: `
+<p>Utilization is the share of time the server is busy working. 70% means busy 7 seconds out of every 10.</p>
 <ul>
-  <li>Send traffic to one server, or a copy of production, with a tool like k6, Gatling, JMeter or wrk.</li>
-  <li>Raise the rate step by step and watch p99 latency, error rate and CPU.</li>
-  <li>Capacity is the highest rate where p99 and errors still meet your target. That is just before the hockey stick takes off, usually at 60% to 70% CPU.</li>
+  <li><strong>How it is measured:</strong> the computer keeps count of how long its processors worked and how long they sat idle. A monitoring tool reads that every few seconds and shows it as a percentage.</li>
+  <li><strong>Link to requests per second:</strong> if 350 requests per second keep the server 70% busy, then 100% busy would be about 350 ÷ 0.70 = 500 requests per second. This is only a rough guess, because a very busy server slows down more than a straight line predicts.</li>
+  <li><strong>Finding the real limit:</strong> test it. Send more and more traffic to one server and watch the response times. The limit is the most traffic where responses are still fast and there are no errors. That is usually around 60% to 70% busy.</li>
 </ul>
-<p>In production, send a larger share of live traffic to one instance (a canary) and watch how it copes. Set autoscaling to add servers when CPU passes about 60%.</p>
-<div class="my-note-key"><strong>Key idea:</strong> utilization is measured from the machine, capacity is found by testing, and the safe working level is well below the capacity.</div>` },
-        { t: '⏱️ Why latency rises even at 70% busy', h: `
-<p>A server does not need to be 100% busy for requests to wait. Two things form queues early:</p>
+<div class="my-note-key"><strong>Key idea:</strong> busy time is read from the machine, the limit is found by testing, and you should run well below that limit.</div>` },
+        { t: '⏱️ Why requests wait even at 70% busy', h: `
 <ul>
-  <li><strong>Micro-bursts:</strong> 350 req/s is an average. Arrivals are random, so several can land in the same millisecond. If every core is busy, the extra ones wait.</li>
-  <li><strong>Uneven work:</strong> a slow request holds a core, and fast requests behind it get stuck.</li>
+  <li><strong>Traffic is uneven.</strong> 350 per second is an average. Some moments 10 requests arrive together, other moments none. If the server is busy when a bunch arrives, the extra ones wait.</li>
+  <li><strong>Requests differ in size.</strong> One slow request holds the server up, and the quick ones behind it have to wait.</li>
 </ul>
-<p>Headroom absorbs both. Going from 70% to 35% busy (see Add capacity) drops p50 from 160 ms to 120 ms and p99 from 600 ms to 190 ms.</p>
-<div class="my-note-key"><strong>Key idea:</strong> teams keep servers well below 100% on purpose. The spare capacity keeps queues, and tail latency, small.</div>` }
+<p>Spare room fixes both. When the server went from 70% busy to 35% busy, a typical request dropped from 160 ms to 120 ms, and the slowest 1% dropped from 600 ms to 190 ms.</p>
+<div class="my-note-key"><strong>Key idea:</strong> keep some spare room on purpose. It keeps the waiting short.</div>` }
       ],
       4: [
         { t: '☕ What tail latency and p50 / p99 mean', h: `
