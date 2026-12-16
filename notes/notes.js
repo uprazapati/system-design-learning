@@ -7,17 +7,18 @@
 <p>Utilization is the share of time the server is busy working. 70% means busy 7 seconds out of every 10.</p>
 <ul>
   <li><strong>How it is measured:</strong> the computer keeps count of how long its processors worked and how long they sat idle. A monitoring tool reads that every few seconds and shows it as a percentage.</li>
-  <li><strong>Link to requests per second:</strong> if 350 requests per second keep the server 70% busy, then 100% busy would be about 350 ÷ 0.70 = 500 requests per second. This is only a rough guess, because a very busy server slows down more than a straight line predicts.</li>
-  <li><strong>Finding the real limit:</strong> test it. Send more and more traffic to one server and watch the response times. The limit is the most traffic where responses are still fast and there are no errors. That is usually around 60% to 70% busy.</li>
+  <li><strong>Link to requests per second:</strong> 350 requests per second keep the server 70% busy, so 100% busy would be about 350 ÷ 0.70 = 500 requests per second. This is only a rough guess.</li>
+  <li><strong>Finding the real limit:</strong> test it. Send more and more traffic to one server and watch the response times. The limit is the most traffic where responses are still fast and there are no errors.</li>
 </ul>
-<div class="my-note-key"><strong>Key idea:</strong> busy time is read from the machine, the limit is found by testing, and you should run well below that limit.</div>` },
-        { t: '⏱️ Why requests wait even at 70% busy', h: `
+<div class="my-note-key"><strong>Key idea:</strong> busy time is read from the machine, and the limit is found by testing.</div>` },
+        { t: '⏱️ Why requests wait even though the server is not full', h: `
+<p>At 70% busy the server is free 30% of the time, yet requests still sometimes wait. Two reasons:</p>
 <ul>
-  <li><strong>Traffic is uneven.</strong> 350 per second is an average. Some moments 10 requests arrive together, other moments none. If the server is busy when a bunch arrives, the extra ones wait.</li>
+  <li><strong>Traffic is uneven.</strong> 350 per second is an average. Some moments 10 requests arrive together, other moments none. If the server is already working when a bunch arrives, the extra ones wait.</li>
   <li><strong>Requests differ in size.</strong> One slow request holds the server up, and the quick ones behind it have to wait.</li>
 </ul>
-<p>Spare room fixes both. When the server went from 70% busy to 35% busy, a typical request dropped from 160 ms to 120 ms, and the slowest 1% dropped from 600 ms to 190 ms.</p>
-<div class="my-note-key"><strong>Key idea:</strong> keep some spare room on purpose. It keeps the waiting short.</div>` }
+<p>You can see the effect in the numbers. With 1,000 users the typical request took 120 ms and the slowest 1% took 180 ms. At 7,000 users and 70% busy they are 160 ms and 600 ms. The slowest requests got much slower because of waiting.</p>
+<div class="my-note-key"><strong>Key idea:</strong> waiting is part of latency, and it starts before the server is 100% busy.</div>` }
       ],
       4: [
         { t: '☕ What tail latency and p50 / p99 mean', h: `
