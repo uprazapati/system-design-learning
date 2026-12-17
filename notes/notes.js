@@ -80,6 +80,19 @@
 </ul>
 <div class="my-note-key"><strong>Key idea:</strong> this is where more capacity <strong>does</strong> raise observed throughput. With 8 cores (1,000 req/s ceiling), throughput goes from 500 to 600 req/s, the queue drains, and utilization settles at 60%.</div>` }
       ],
+      7: [
+        { t: '🐌 How a slow dependency runs a pool dry', h: `
+<p>A <strong>pool</strong> is a fixed number of ready-to-use slots, such as threads or database connections. A request takes one slot when it starts and holds it until it finishes. A <strong>dependency</strong> is something your service calls and waits for, like a database or another service.</p>
+<p>A pool sized for 50 is fine when about 42 requests are in flight. Here is what a slow dependency does:</p>
+<ul>
+  <li>Your service calls the database, which normally answers in 0.12 s. About 42 slots are in use and a few are free.</li>
+  <li>The database slows down and takes 1 s. Each request now waits a full second and holds its slot the whole time.</li>
+  <li>Traffic is still 350 requests per second, so 350 × 1 s = 350 requests need a slot. There are only 50.</li>
+  <li>The pool is empty. New requests wait for a slot or get an error, even though your own server is mostly idle and only waiting.</li>
+</ul>
+<p>A pool of 50 can serve at most 50 ÷ latency requests per second. At 0.12 s that is about 416 per second. At 1 s it is only 50 per second.</p>
+<div class="my-note-warn"><strong>Watch out:</strong> the slow part is the dependency, but the failure shows up in your service. The services that call yours then wait on you and can run dry too.</div>` }
+      ],
       9: [
         { t: '📦 Why batching gives 25x throughput (not 100x)', h: `
 <p>Every INSERT pays a <strong>fixed cost</strong> (network round-trip, SQL parse and plan, locks, commit to disk) plus a small <strong>per-row cost</strong>. With 1 row per INSERT, most of the time goes to the fixed cost.</p>
