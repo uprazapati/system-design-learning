@@ -88,7 +88,7 @@
   <li>Your service calls the database, which normally answers in 0.12 s. About 42 slots are in use and a few are free.</li>
   <li>The database slows down and takes 1 s. Each request now waits a full second and holds its slot the whole time.</li>
   <li>Traffic is still 350 requests per second, so 350 × 1 s = 350 requests need a slot. There are only 50.</li>
-  <li>The pool is empty. New requests wait for a slot or get an error, even though your own server is mostly idle and only waiting.</li>
+  <li>All 50 slots are taken, so none are free. A new request has to wait in line until a slot is handed back, or it gets an error if it waits too long. Your own server is mostly idle, only waiting.</li>
 </ul>
 <p>A pool of 50 can serve at most 50 ÷ latency requests per second. At 0.12 s that is about 416 per second. At 1 s it is only 50 per second.</p>
 <div class="my-note-warn"><strong>Watch out:</strong> the slow part is the dependency, but the failure shows up in your service. The services that call yours then wait on you and can run dry too.</div>` }
