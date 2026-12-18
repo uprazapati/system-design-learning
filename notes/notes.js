@@ -177,6 +177,14 @@
   <li><strong>Queue:</strong> the standby has a copy of the waiting messages, so none are lost.</li>
 </ul>
 <p>A load balancer holds no data, but these do, so the standby must keep a copy. If the copy lags, the last few changes can be lost.</p>` }
+      ],
+      10: [
+        { t: '🔍 Layer 4 vs layer 7: what the balancer can read', h: `
+<ul>
+  <li><strong>Layer 4:</strong> sees only the "envelope" (IP address and port). It can't open it, so it sends the connection to any server.</li>
+  <li><strong>Layer 7:</strong> opens the envelope and reads the HTTP request, including the URL path.</li>
+</ul>
+<p>Example: <code>shop.com/api/orders</code> goes to the API servers, and <code>shop.com/images/cat.jpg</code> goes to the image servers. Each group can be sized and updated on its own.</p>` }
       ]
     }
   };
