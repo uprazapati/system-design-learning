@@ -162,6 +162,20 @@
 <h4>Power of two choices</h4>
 <p>Pick two servers at random, ask how busy each one is, and send the request to the less busy of the two. Checking every server gets slower as the pool grows. Checking just two is cheap and gets most of the benefit, and it also stops everyone from piling on the same "least busy" server at the same moment.</p>
 <div class="my-note-key"><strong>Key idea:</strong> there is no best strategy. Which one fits depends on whether your servers and requests are equal, and whether a client must stay on one server.</div>` }
+      ],
+      8: [
+        { t: '📍 What is a virtual IP?', h: `
+<p>A virtual IP (VIP) is an ordinary IP address that is not tied to one machine. It belongs to the <em>job</em> of being the load balancer, and it sits on whichever balancer is active.</p>
+<p><strong>Example (made-up addresses):</strong></p>
+<ul>
+  <li>Load balancer 1 has its own address, 10.0.0.5.</li>
+  <li>Load balancer 2 has its own address, 10.0.0.6.</li>
+  <li>The virtual IP is 10.0.0.100. This is the only address clients and DNS know.</li>
+</ul>
+<p>"Sharing" means both balancers are set up to be able to hold the VIP, but only one holds it at a time. The active one has it and gets the traffic. The standby does not get requests.</p>
+<p>Why it helps: the address clients use stays the same, while the machine behind it can change. Clients never have to learn a new address.</p>
+<p>A laptop's address is different. It just changes when the laptop reconnects. A VIP is handed over on purpose between two prepared machines.</p>
+<div class="my-note-key"><strong>Key idea:</strong> the VIP is a stable address for clients, and the machine holding it can be swapped.</div>` }
       ]
     }
   };
