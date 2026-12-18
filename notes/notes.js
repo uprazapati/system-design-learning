@@ -141,7 +141,27 @@
 </ul>
 <p>Both received the same number of requests, but B's stay open much longer. The load balancer sees B at 5 and A at 0 or 1, so the next request goes to A.</p>
 <p>So "stuck on slow work" means requests that stay open a long time. It can also mean many requests arriving together. Either way, the open count goes up.</p>
-<div class="my-note-warn"><strong>Limit:</strong> least connections counts connections, not how heavy they are. A server with 2 heavy requests open (count 2) looks less busy than one with 3 tiny ones (count 3), even though it is working harder. That is why other strategies exist, like least response time.</div>` }
+<div class="my-note-warn"><strong>Limit:</strong> least connections counts connections, not how heavy they are. A server with 2 heavy requests open (count 2) looks less busy than one with 3 tiny ones (count 3), even though it is working harder. That is why other strategies exist, like least response time.</div>` },
+        { t: '🧭 Other ways a load balancer picks a server', h: `
+<p>The "Good to know" box lists three more strategies. Here is each one, next to the ones you already saw.</p>
+<table>
+  <thead><tr><th>Strategy</th><th>How it picks</th><th>Good for</th></tr></thead>
+  <tbody>
+    <tr><td>Round robin</td><td>A, then B, then C, then A again</td><td>Equal servers and equal requests</td></tr>
+    <tr><td>Weighted round robin</td><td>Same, but bigger servers get more turns</td><td>Servers of different sizes</td></tr>
+    <tr><td>Least connections</td><td>Server with the fewest open connections</td><td>Requests of different lengths</td></tr>
+    <tr><td>Least response time</td><td>Server that has been answering fastest</td><td>Spotting a server that is slow</td></tr>
+    <tr><td>IP hash</td><td>Client's IP address decides the server</td><td>Same client, same server</td></tr>
+    <tr><td>Power of two choices</td><td>Pick two at random, use the less busy</td><td>Big pools, cheap and even</td></tr>
+  </tbody>
+</table>
+<h4>Least response time</h4>
+<p>The load balancer measures how fast each server has been answering and sends new requests to the fastest. A server that is slow, for any reason, gets less work. It costs a little extra to keep measuring.</p>
+<h4>IP hash</h4>
+<p>The client's IP address goes through a formula that gives a server number, so the same client always lands on the same server. This helps when a server keeps something about that user in memory. The downsides: many people behind one office address all go to one server, and when servers are added or removed, many clients get moved.</p>
+<h4>Power of two choices</h4>
+<p>Pick two servers at random, ask how busy each one is, and send the request to the less busy of the two. Checking every server gets slower as the pool grows. Checking just two is cheap and gets most of the benefit, and it also stops everyone from piling on the same "least busy" server at the same moment.</p>
+<div class="my-note-key"><strong>Key idea:</strong> there is no best strategy. Which one fits depends on whether your servers and requests are equal, and whether a client must stay on one server.</div>` }
       ]
     }
   };
