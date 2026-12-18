@@ -128,6 +128,21 @@
 <p><strong>Example with made-up numbers:</strong> a 16-core server handles 1,000 requests per second. A 192-core server has 12 times the cores but might handle only about 5,000 to 6,000, not 12,000. You pay for 12 times the cores and get less than half of the extra speed.</p>
 <div class="my-note-key"><strong>Key idea:</strong> past some size, twice the cores no longer means twice the throughput, so a bigger machine stops being a good deal.</div>` }
       ]
+    },
+    'load-balancing': {
+      5: [
+        { t: '🔌 What "more open connections" really measures', h: `
+<p>The step says a server stuck on slow work holds more open connections, so it automatically gets less new work. The load balancer looks at one number only: <strong>how many connections are open right now</strong>.</p>
+<p>A connection stays open until its request is finished, so the count depends on how many requests arrive and how long each one takes.</p>
+<h4>Example (made-up times)</h4>
+<ul>
+  <li><strong>Server A</strong> gets quick requests, each done in 10 ms. It finishes each one before the next arrives, so it usually has 0 or 1 open.</li>
+  <li><strong>Server B</strong> gets heavy requests, each taking 5 seconds. A new one arrives every second, so about 5 stay open at once.</li>
+</ul>
+<p>Both received the same number of requests, but B's stay open much longer. The load balancer sees B at 5 and A at 0 or 1, so the next request goes to A.</p>
+<p>So "stuck on slow work" means requests that stay open a long time. It can also mean many requests arriving together. Either way, the open count goes up.</p>
+<div class="my-note-warn"><strong>Limit:</strong> least connections counts connections, not how heavy they are. A server with 2 heavy requests open (count 2) looks less busy than one with 3 tiny ones (count 3), even though it is working harder. That is why other strategies exist, like least response time.</div>` }
+      ]
     }
   };
 
