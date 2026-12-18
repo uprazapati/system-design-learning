@@ -114,6 +114,20 @@
 </ul>
 <div class="my-note-warn"><strong>Trade-off:</strong> to fill a batch of 100, the writer holds events for up to 50 ms. Fine for analytics, logs and bulk imports. Bad for a user waiting on a button click.</div>` }
       ]
+    },
+    'vertical-horizontal': {
+      4: [
+        { t: '🧱 Why more cores do not give proportionally more speed', h: `
+<p>The step says the biggest machine can't keep up, and that software rarely uses 192 cores as well as it used 16. Three things get in the way:</p>
+<ul>
+  <li><strong>Locks:</strong> when code protects shared data, only one thread can use it at a time and the others wait. With 16 cores few threads collide. With 192 cores many more are waiting in line.</li>
+  <li><strong>Memory:</strong> all cores share the same memory and the same path to it. More cores fight over that path, so each one spends more time waiting for data.</li>
+  <li><strong>One shared disk:</strong> every core reads and writes to the same disk, which can only serve so much at once.</li>
+</ul>
+<p><strong>Analogy:</strong> a kitchen with one stove. With 16 cooks nearly all of them can cook. Add 192 cooks and most spend their time waiting for the stove.</p>
+<p><strong>Example with made-up numbers:</strong> a 16-core server handles 1,000 requests per second. A 192-core server has 12 times the cores but might handle only about 5,000 to 6,000, not 12,000. You pay for 12 times the cores and get less than half of the extra speed.</p>
+<div class="my-note-key"><strong>Key idea:</strong> past some size, twice the cores no longer means twice the throughput, so a bigger machine stops being a good deal.</div>` }
+      ]
     }
   };
 
