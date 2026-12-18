@@ -165,17 +165,18 @@
       ],
       8: [
         { t: '📍 What is a virtual IP?', h: `
-<p>A virtual IP (VIP) is an ordinary IP address that is not tied to one machine. It belongs to the <em>job</em> of being the load balancer, and it sits on whichever balancer is active.</p>
-<p><strong>Example (made-up addresses):</strong></p>
+<p>A virtual IP is an ordinary IP address that belongs to the load balancer <em>job</em>, not to one machine. Both balancers can hold it, but only the active one does at a time.</p>
+<p>Clients only know this address, so the machine behind it can change without clients learning a new one. A laptop's address just changes when it reconnects. A virtual IP is handed over on purpose.</p>` }
+      ],
+      9: [
+        { t: '🔁 How failover protects databases, caches and queues', h: `
+<p>Same idea: one active copy, one standby copy, and the standby takes over if the active dies.</p>
 <ul>
-  <li>Load balancer 1 has its own address, 10.0.0.5.</li>
-  <li>Load balancer 2 has its own address, 10.0.0.6.</li>
-  <li>The virtual IP is 10.0.0.100. This is the only address clients and DNS know.</li>
+  <li><strong>Database:</strong> the standby has a copy of the data and becomes the new primary.</li>
+  <li><strong>Cache:</strong> the standby takes over with the cached data, so the database is not flooded.</li>
+  <li><strong>Queue:</strong> the standby has a copy of the waiting messages, so none are lost.</li>
 </ul>
-<p>"Sharing" means both balancers are set up to be able to hold the VIP, but only one holds it at a time. The active one has it and gets the traffic. The standby does not get requests.</p>
-<p>Why it helps: the address clients use stays the same, while the machine behind it can change. Clients never have to learn a new address.</p>
-<p>A laptop's address is different. It just changes when the laptop reconnects. A VIP is handed over on purpose between two prepared machines.</p>
-<div class="my-note-key"><strong>Key idea:</strong> the VIP is a stable address for clients, and the machine holding it can be swapped.</div>` }
+<p>A load balancer holds no data, but these do, so the standby must keep a copy. If the copy lags, the last few changes can be lost.</p>` }
       ]
     }
   };
