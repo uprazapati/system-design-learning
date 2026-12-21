@@ -215,6 +215,14 @@
   <li><strong>Cache-aside:</strong> your app does the work. It checks the cache, and on a miss it reads the database itself and puts the result in the cache.</li>
   <li><strong>Pull-through:</strong> the cache does the work. The user just asks the edge. On a miss, the edge fetches the file from the origin, keeps a copy and replies. The user and the origin never deal with the cache directly.</li>
 </ul>` }
+      ],
+      6: [
+        { t: '📄 The HTML page can be cached too', h: `
+<p>A CDN can cache any response, including the HTML page, if the origin allows it. The origin sets how long with a TTL.</p>
+<ul>
+  <li><strong>Fingerprinted files</strong> (logo, images, scripts): cached for up to a year, because their name changes whenever the contents change.</li>
+  <li><strong>The HTML page:</strong> cached only briefly (seconds or minutes), or not at all. It holds the pointers to the latest file names, and it is often different for each user.</li>
+</ul>` }
       ]
     }
   };
