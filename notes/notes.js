@@ -217,7 +217,8 @@
   function render() {
     var r = route();
     var list = r && NOTES[r.id] && NOTES[r.id][r.step];
-    var host = document.querySelector('.changes');
+    /* Some steps have no "What changed" list, so fall back to the callout, then the body text. */
+    var host = document.querySelector('#guide .changes') || document.querySelector('#guide .callout') || document.querySelector('#guide .guide__body');
     var box = document.getElementById('my-notes');
     if (!list || !host) { if (box) box.remove(); return; }
     var key = r.id + '/' + r.step;
