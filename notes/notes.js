@@ -206,6 +206,16 @@
 </ul>
 <p>The fair comparison is a nearby edge at about 10 ms against a trip to the origin server, which can be 75 to 150 ms across an ocean. A request stops at the first layer that has the answer.</p>` }
       ]
+    },
+    'cdn': {
+      4: [
+        { t: '🔀 Pull-through cache vs cache-aside', h: `
+<p>The flow is the same: look in the cache, and on a miss get the data from the original source and keep a copy. The difference is <strong>who does the fetching</strong>.</p>
+<ul>
+  <li><strong>Cache-aside:</strong> your app does the work. It checks the cache, and on a miss it reads the database itself and puts the result in the cache.</li>
+  <li><strong>Pull-through:</strong> the cache does the work. The user just asks the edge. On a miss, the edge fetches the file from the origin, keeps a copy and replies. The user and the origin never deal with the cache directly.</li>
+</ul>` }
+      ]
     }
   };
 
