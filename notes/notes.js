@@ -196,6 +196,15 @@
   <li><strong>If each one deletes the cache entry:</strong> it does not matter which delete lands first. The cache is empty, and the next read loads $30 from the database.</li>
 </ul>
 <p>A delete holds no value, so it can't leave an old value behind.</p>` }
+      ],
+      12: [
+        { t: '⚠️ Don\'t be misled by the milliseconds in the box', h: `
+<p>The times are not measured from the same starting point, so they are not a fair race.</p>
+<ul>
+  <li><strong>Browser (0 ms) and CDN edge (10 ms)</strong> are counted from the user's side. The 10 ms is the user's trip to a nearby edge.</li>
+  <li><strong>In-process (0 ms), shared cache (1 ms) and database (20 ms)</strong> are counted from the app server's side, after the request has already reached it. The user's trip to the server is not included.</li>
+</ul>
+<p>The fair comparison is a nearby edge at about 10 ms against a trip to the origin server, which can be 75 to 150 ms across an ocean. A request stops at the first layer that has the answer.</p>` }
       ]
     }
   };
