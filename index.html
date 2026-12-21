@@ -79,8 +79,14 @@
     </script>
     <script type="module" crossorigin src="./assets/index-BjdPFbgR.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-D3X9mk_0.css">
-    <link rel="stylesheet" href="./notes/notes.css">
-    <script defer src="./notes/notes.js"></script>
+    <script>
+      /* Load my notes fresh each minute so browser caching never hides new notes. */
+      (function () {
+        var v = Math.floor(Date.now() / 60000);
+        var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = './notes/notes.css?v=' + v; document.head.appendChild(l);
+        var sc = document.createElement('script'); sc.src = './notes/notes.js?v=' + v; document.head.appendChild(sc);
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
