@@ -186,6 +186,17 @@
 </ul>
 <p>Example: <code>shop.com/api/orders</code> goes to the API servers, and <code>shop.com/images/cat.jpg</code> goes to the image servers. Each group can be sized and updated on its own.</p>` }
       ]
+    },
+    'caching': {
+      6: [
+        { t: '🏁 Which two writes race, and why delete is safe', h: `
+<p>Two writes means two updates to the same data at almost the same time, for example two admins changing one price. Say the price is $20. Admin 1 sets $25 and Admin 2 sets $30.</p>
+<ul>
+  <li><strong>If each one overwrites the cache:</strong> the database ends at $30, but Admin 1's cache write is slower and lands last, so the cache holds $25. The cache is wrong until the TTL expires.</li>
+  <li><strong>If each one deletes the cache entry:</strong> it does not matter which delete lands first. The cache is empty, and the next read loads $30 from the database.</li>
+</ul>
+<p>A delete holds no value, so it can't leave an old value behind.</p>` }
+      ]
     }
   };
 
