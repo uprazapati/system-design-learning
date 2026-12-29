@@ -270,6 +270,17 @@ WHERE status = 'pending';</code></pre>
   <li><strong>(created_at)</strong> is the column the index is sorted by. It is just an example; use the column you search by.</li>
 </ul>
 <p>A query must include <code>status = 'pending'</code> to use it. PostgreSQL and SQLite support this; SQL Server calls it a filtered index.</p>` }
+      ],
+      10: [
+        { t: '📖 What a covering index is', h: `
+<p>A covering index already holds every column a query needs, so the database never opens the table.</p>
+<ul>
+  <li><strong>Normal index:</strong> finds the row's location, then the database reads the table page to get the other columns (id, name). That second read is the table lookup.</li>
+  <li><strong>Covering index:</strong> the entry also carries id and name, so the answer is already in the index and the table read is skipped.</li>
+</ul>
+<pre><code>CREATE INDEX ON users (email)
+INCLUDE (id, name);</code></pre>
+<p>The index is still sorted by <code>email</code>. <code>INCLUDE</code> only adds extra data to each entry. The query <code>SELECT id, name ... WHERE email = ...</code> is "covered". The cost is a bigger index and slightly slower writes, so cover only hot queries.</p>` }
       ]
     }
   };
