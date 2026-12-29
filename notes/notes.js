@@ -224,6 +224,20 @@
   <li><strong>The HTML page:</strong> cached only briefly (seconds or minutes), or not at all. It holds the pointers to the latest file names, and it is often different for each user.</li>
 </ul>` }
       ]
+    },
+    'sql-nosql': {
+      9: [
+        { t: '🧰 The specialised stores in the diagram box', h: `
+<p>Search (step 8) is the first example of a store built for one job. The box lists the others:</p>
+<ul>
+  <li><strong>Search:</strong> free text, ranking, typos (e.g. Elasticsearch).</li>
+  <li><strong>Time-series:</strong> data stamped with the time, like server metrics or sensor readings (e.g. InfluxDB).</li>
+  <li><strong>Graph:</strong> connections between things, like friends of friends (e.g. Neo4j).</li>
+  <li><strong>Wide-column:</strong> very large volumes of writes spread over many machines (e.g. Cassandra).</li>
+  <li><strong>Object store:</strong> files, images and backups (e.g. Amazon S3).</li>
+</ul>
+<p>Each is better than a general database at its one job and worse at everything else. Add one only for a measured need, because every extra store is more to run and keep in sync. Product names are examples, not from the lesson.</p>` }
+      ]
     }
   };
 
