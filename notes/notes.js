@@ -258,6 +258,15 @@
   <li><strong>Stored domain column with its own index:</strong> <code>LIKE '%@gmail.com'</code> asks about the end of the email, but the index is sorted by the start. So add a <code>domain</code> column holding the part after the @ (<code>gmail.com</code>), index it, and query <code>WHERE domain = 'gmail.com'</code>.</li>
 </ul>
 <p>Both cost an extra index, so writes get a bit slower.</p>` }
+      ],
+      8: [
+        { t: '✂️ What a partial index is and how to create one', h: `
+<p>A partial index contains only the rows that match a condition, not the whole table. If you only ever query a small slice, such as <code>status = 'pending'</code>, the index holds just those rows, so it is tiny, fast and cheap to keep up to date.</p>
+<p>In PostgreSQL you add a <code>WHERE</code> to the usual command:</p>
+<pre><code>CREATE INDEX pending_orders_idx
+ON orders (created_at)
+WHERE status = 'pending';</code></pre>
+<p>A query like <code>WHERE status = 'pending' AND created_at &gt; ...</code> can use it. A query without the <code>status = 'pending'</code> condition cannot, because the index does not hold the other rows. Not every database supports this (PostgreSQL and SQLite do; SQL Server calls it a filtered index).</p>` }
       ]
     }
   };
