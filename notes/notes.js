@@ -238,6 +238,18 @@
 </ul>
 <p>Each is better than a general database at its one job and worse at everything else. Add one only for a measured need, because every extra store is more to run and keep in sync. Product names are examples, not from the lesson.</p>` }
       ]
+    },
+    'indexes': {
+      4: [
+        { t: '🌳 How a few levels reach billions of rows', h: `
+<p>Each node is one disk page with about 500 keys. Each key points to a node in the level below, and only the bottom level points to the rows. So every level multiplies the reach by about 500:</p>
+<ul>
+  <li>2 levels: 500 × 500 = <strong>250,000</strong> rows</li>
+  <li>3 levels: 500³ = <strong>125,000,000</strong> rows</li>
+  <li>4 levels: 500⁴ = about <strong>62 billion</strong> rows</li>
+</ul>
+<p>Every lookup starts at the root and goes through the same few top nodes, so those pages are used all the time and the database keeps them in memory. Only the bottom one or two levels usually need a disk read.</p>` }
+      ]
     }
   };
 
