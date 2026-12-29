@@ -261,12 +261,15 @@
       ],
       8: [
         { t: '✂️ What a partial index is and how to create one', h: `
-<p>A partial index contains only the rows that match a condition, not the whole table. If you only ever query a small slice, such as <code>status = 'pending'</code>, the index holds just those rows, so it is tiny, fast and cheap to keep up to date.</p>
-<p>In PostgreSQL you add a <code>WHERE</code> to the usual command:</p>
+<p>A normal index has an entry for every row. A <strong>partial index</strong> has entries only for the rows that match a condition. If you only query a small slice like <code>status = 'pending'</code>, the index is tiny, fast and cheap to keep up to date.</p>
 <pre><code>CREATE INDEX pending_orders_idx
 ON orders (created_at)
 WHERE status = 'pending';</code></pre>
-<p>A query like <code>WHERE status = 'pending' AND created_at &gt; ...</code> can use it. A query without the <code>status = 'pending'</code> condition cannot, because the index does not hold the other rows. Not every database supports this (PostgreSQL and SQLite do; SQL Server calls it a filtered index).</p>` }
+<ul>
+  <li><strong>WHERE</strong> decides which rows go in the index.</li>
+  <li><strong>(created_at)</strong> is the column the index is sorted by. It is just an example; use the column you search by.</li>
+</ul>
+<p>A query must include <code>status = 'pending'</code> to use it. PostgreSQL and SQLite support this; SQL Server calls it a filtered index.</p>` }
       ]
     }
   };
