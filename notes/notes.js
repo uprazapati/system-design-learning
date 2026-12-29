@@ -242,6 +242,7 @@
     'indexes': {
       4: [
         { t: '🌳 How a few levels reach billions of rows', h: `
+<p><strong>Shallow</strong> means the tree has only a few levels from the root to the bottom, so a lookup takes only a few steps. A tree with 2 branches per node would need about 26 levels for 50 million rows. A B-tree with hundreds of branches per node needs only 3 or 4, even for billions of rows.</p>
 <p>Each node is one disk page with about 500 keys. Each key points to a node in the level below, and only the bottom level points to the rows. So every level multiplies the reach by about 500:</p>
 <ul>
   <li>2 levels: 500 × 500 = <strong>250,000</strong> rows</li>
