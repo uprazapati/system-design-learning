@@ -250,6 +250,14 @@
   <li>4 levels: 500⁴ = about <strong>62 billion</strong> rows</li>
 </ul>
 <p>Every lookup starts at the root and goes through the same few top nodes, so those pages are used all the time and the database keeps them in memory. Only the bottom one or two levels usually need a disk read.</p>` }
+      ],
+      7: [
+        { t: '🔧 Expression index and stored domain column', h: `
+<ul>
+  <li><strong>Expression index on LOWER(email):</strong> a plain index stores emails as typed (<code>Alice@Example.com</code>), so <code>WHERE LOWER(email) = ...</code> can't use it. An expression index stores the <em>result</em> of the function, the lowercase emails, sorted. The query must use the same expression.</li>
+  <li><strong>Stored domain column with its own index:</strong> <code>LIKE '%@gmail.com'</code> asks about the end of the email, but the index is sorted by the start. So add a <code>domain</code> column holding the part after the @ (<code>gmail.com</code>), index it, and query <code>WHERE domain = 'gmail.com'</code>.</li>
+</ul>
+<p>Both cost an extra index, so writes get a bit slower.</p>` }
       ]
     }
   };
