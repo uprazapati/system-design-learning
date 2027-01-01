@@ -292,6 +292,16 @@ INCLUDE (id, name);</code></pre>
   <li><strong>Group commit:</strong> transactions arriving at the same moment share one fsync, like a lift taking everyone up in one trip. Just as safe, and writes go from 5,000 to 40,000 per second.</li>
   <li><strong>The dial:</strong> a setting for when to fsync. Before every reply is fully safe. On a timer (every 100 ms or 1 s) is faster, but a power cut loses the last moment of writes that users were told were saved.</li>
 </ul>` }
+      ],
+      5: [
+        { t: '⏪ Why replay starts from the beginning without a checkpoint', h: `
+<p>There are two separate writes to disk, and the dial (step 4) controls only the first:</p>
+<ul>
+  <li><strong>Log entry:</strong> a few bytes appended to the WAL, synced per the dial.</li>
+  <li><strong>Changed page:</strong> the real page in the data file, copied later in the background.</li>
+</ul>
+<p>After a crash the log is complete, but the data file may be behind. Replay reads the log and applies it to the pages until they catch up. Without a checkpoint, nothing records how far behind the pages are, so the whole log must be replayed: 3 days of log if the database has run for 3 days.</p>
+<p>A checkpoint copies all changed pages out and marks "pages are up to date to here", so replay starts from that mark.</p>` }
       ]
     }
   };
