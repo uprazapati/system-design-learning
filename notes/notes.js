@@ -282,6 +282,17 @@ WHERE status = 'pending';</code></pre>
 INCLUDE (id, name);</code></pre>
 <p>The index is still sorted by <code>email</code>. <code>INCLUDE</code> only adds extra data to each entry. The query <code>SELECT id, name ... WHERE email = ...</code> is "covered". The cost is a bigger index and slightly slower writes, so cover only hot queries.</p>` }
       ]
+    },
+    'storage-engines': {
+      4: [
+        { t: '💾 fsync, group commit and the "dial" in plain words', h: `
+<ul>
+  <li><strong>fsync:</strong> the program tells the operating system "put this on the disk now and tell me when it is really there." Safe, but the program must wait for the disk.</li>
+  <li><strong>Why it limits writes:</strong> one fsync per transaction, one after another, caps how many "saved" replies you can give per second (about 5,000 in step 3).</li>
+  <li><strong>Group commit:</strong> transactions arriving at the same moment share one fsync, like a lift taking everyone up in one trip. Just as safe, and writes go from 5,000 to 40,000 per second.</li>
+  <li><strong>The dial:</strong> a setting for when to fsync. Before every reply is fully safe. On a timer (every 100 ms or 1 s) is faster, but a power cut loses the last moment of writes that users were told were saved.</li>
+</ul>` }
+      ]
     }
   };
 
